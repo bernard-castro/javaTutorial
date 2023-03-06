@@ -1,0 +1,17 @@
+package com.java.split;
+
+import org.junit.Test;
+
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+public class StringSplit {
+
+    @Test
+    public void test() {
+        String example = "Mary;Thomas:Jane-Kate";
+        String[] expectedArray = new String[]{"Mary", "Thomas", "Jane", "Kate"};
+        String[] names = example.split("[;:-]");
+        assertEquals(4, names.length);
+        assertArrayEquals(expectedArray, names);
+    }
+}

@@ -1,0 +1,5 @@
+package ofr;
+
+public enum ItemStatus {
+	OPEN, PROCESSING, SENT_TO_FULFILLMENT, ACKNOWLEDGED, ERROR, CANCELLED;
+}

@@ -1,0 +1,49 @@
+@startuml
+
+note over "property files"
+1. select_param_fields - 
+e.eventId, SUBSTR(s.sessiontimestamp,0,10), s.deviceId
+
+2a. date_from - 2018-01-01 00:00:00
+2b. date_to - 2018-10-23 00:00:00
+
+3a. select_query_join1 - 
+SELECT {select_param_fields} 
+FROM session_meta s, event_core_hourly e 
+WHERE s.sessionid = e.sessionid 
+ AND e.telemetricsid = 'PLScanViewController'
+ AND s.appid=466
+ AND s.moduleid=466
+ AND s.sessiontimestamp >= {date_from}
+ AND s.sessiontimestamp < '2018-08-01 00:00:00'
+
+3b. select_query_join2 - 
+SELECT {select_param_fields} 
+FROM session_meta s, event_core_by_minutes e 
+WHERE s.sessionid = e.sessionid 
+ AND e.telemetricsid = 'PLScanViewController'
+ AND s.appid=466
+ AND s.moduleid=466
+ AND s.sessiontimestamp >= '2018-08-01 00:00:00'
+ AND s.sessiontimestamp < {date_to}
+
+3. insert_param_fields - 
+ID, field_01, field_02
+
+4. insert_query_raw
+INSERT INTO 
+dynamic_report_raw_data {insert_param_fields} 
+VALUES {select_param_fields}
+
+5. report_query - 
+SELECT field_01, COUNT(DISTINCT field_02) 
+FROM dynamic_report_raw_data 
+GROUP BY field_01;
+
+6. file_name 
+
+4. days_per_run
+end note
+
+
+@enduml

@@ -1,0 +1,36 @@
+public class Hashtable<K,V> extends Dictionary<K,V> implements Map<K,V>, Cloneable, Serializable
+
+All Implemented Interfaces:
+Serializable, Cloneable, Map<K,V>
+
+Direct Known Subclasses:
+Properties, UIDefaults
+
+
+This class implements a hash table, which maps keys to values. Any non-null object can be used as a key or as a value.
+
+
+
+
+
+
+public class HashMap<K,V> extends AbstractMap<K,V> implements Map<K,V>, Cloneable, Serializable
+
+All Implemented Interfaces:
+Serializable, Cloneable, Map<K,V>
+
+Direct Known Subclasses:
+LinkedHashMap, PrinterStateReasons
+
+permits null values and the null key.
+The HashMap class is roughly equivalent to Hashtable, except that it is unsynchronized and permits nulls.
+
+Map m = Collections.synchronizedMap(new HashMap(...));
+
+
+
+public class ConcurrentHashMap<K,V> extends AbstractMap<K,V> implements ConcurrentMap<K,V>, Serializable
+
+All Implemented Interfaces:
+Serializable, ConcurrentMap<K,V>, Map<K,V>
+

@@ -1,0 +1,40 @@
+@startuml
+!define table(x) class x << (T,#FFAAAA) >>
+!define primary_key(x) <u>x</u>
+hide methods
+hide stereotypes
+
+table(dynamic_report_raw_data) {
+  String primary_key(ID) - ex. event_id
+  String field_01 - ex. sessiontimestamp YYYY-MM-DD
+  String field_02 - ex. deviceid
+  String field_03 - default null
+  String field_04 - default null
+  String field_05 - default null
+}
+
+class DynamicReportRawData {
+ + String ID
+ + String field_01
+ + String field_02
+ + String field_03
+ + String field_04
+ + String field_05
+}
+
+table(dynamic_report_view) {
+  String primary_key(ID) - ex. event_id
+  String field_01 - ex. sessiontimestamp YYYY-MM-DD
+  String field_02 - count
+  String field_03 - default null
+}
+
+class DynamicReportView {
+ + String ID
+ + String field_01
+ + String field_02
+ + String field_03
+}
+
+
+@enduml

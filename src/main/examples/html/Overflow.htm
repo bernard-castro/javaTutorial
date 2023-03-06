@@ -1,0 +1,19 @@
+<html>
+  <body>
+    <script type="text/javascript">
+    function SetOverflow(o, sValue)
+    {
+            o.style.overflow = sValue;
+            }
+    </script>
+    <div id="div1" style="font-size: 18pt; background-color: yellow; height: 50px; width: 75px">
+    	The quick brown fox jumped over the lazy dog. </div>
+    <select onchange="SetOverflow(div1,
+        this.options[this.selectedIndex].text)">
+        <option selected="">visible</option>
+        <option>scroll</option>
+        <option>hidden</option>
+        <option>auto</option>
+    </select>
+  </body>
+</html>

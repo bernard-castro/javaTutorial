@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsl:stylesheet version="1.0"
+	xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:template match="/wallet/user/closeaccount">
+		<html>
+			<body>
+				<style> #body{ position: absolute; padding: 3px 5px 3px 5px; border:
+					1px dashed #666666; font: normal 10px Verdana; } .introCopy {
+					BORDER-RIGHT: #a2b8c6 1px solid; PADDING-RIGHT: 5px; BORDER-TOP:
+					#a2b8c6 1px solid; PADDING-LEFT: 5px; FONT-WEIGHT: bold; FONT-SIZE:
+					13px; PADDING-BOTTOM: 5px; BORDER-LEFT: #a2b8c6 1px solid; COLOR:
+					#ffffff; PADDING-TOP: 5px; BORDER-BOTTOM: #a2b8c6 1px solid;
+					FONT-FAMILY: Arial, Verdana, Helvetica, sans-serif;
+					BACKGROUND-COLOR: #a2b8c6 } .cnt { width: 600px; } ul {
+					list-style-position: outside } .F10 { FONT-SIZE: 11pt; COLOR:
+					#6e6e6e; FONT-FAMILY: Verdana } .F11 { FONT-SIZE: 10pt; COLOR:
+					#6e6e6e; FONT-FAMILY: Verdana }        </style>
+				<font class="F10">
+					<table width="90%" align="center">
+						<tr>
+							<td>
+								<img src="{urlbase}/content/images/logo.png"></img>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<br/>
+								Dear <xsl:value-of select="invitee"></xsl:value-of>,
+								<br/>
+								<p>
+								We would like to inform you that your friend <xsl:value-of select="host"></xsl:value-of> wanted to invite you to GoWallet.
+								</p>
+								His message:
+								<p><xsl:value-of select="message"></xsl:value-of></p>
+								<br/>
+								<br/>
+								Regards,
+								<br/>
+								GoWallet Customer Care
+								<br/>
+								<br/>
+								<br/>
+								<font class="F11"> (This is an automatically generated message.
+									Please do not reply to this message)                </font>
+							</td>
+						</tr>
+					</table>
+				</font>
+			</body>
+		</html>
+	</xsl:template>
+</xsl:stylesheet>

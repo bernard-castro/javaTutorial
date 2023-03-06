@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module version="4">
+  <component name="NewModuleRootManager">
+    <content url="file://$USER_HOME$/git/javaTutorial">
+      <sourceFolder url="file://$USER_HOME$/git/javaTutorial" isTestSource="false" packagePrefix="unicode" />
+      <sourceFolder url="file://$USER_HOME$/git/javaTutorial/src/main/examples" isTestSource="false" />
+      <sourceFolder url="file://$USER_HOME$/git/javaTutorial/src/main/java" isTestSource="false" />
+      <sourceFolder url="file://$USER_HOME$/git/javaTutorial/src/main/migration" isTestSource="false" />
+      <sourceFolder url="file://$USER_HOME$/git/javaTutorial/src/main/resources" type="java-resource" />
+      <sourceFolder url="file://$USER_HOME$/git/javaTutorial/src/test/java" isTestSource="false" />
+      <sourceFolder url="file://$USER_HOME$/git/javaTutorial/src/test/resources" type="java-resource" />
+    </content>
+  </component>
+</module>

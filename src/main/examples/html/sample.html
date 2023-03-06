@@ -1,0 +1,76 @@
+<?xml version=""1.0"" encoding=""utf-8""?>
+<xsl:stylesheet version="" 1.0""    xmlns:xsl=""http://www.w3.org/1999/XSL/Transform"">
+	<xsl:template match=""/wallet/user/changepassword"">
+		<html>
+<body>
+	<style>
+#body {
+	position: absolute;
+	padding: 3px 5px 3px 5px;
+	border: 0px none;
+	font: normal 10px Verdana;
+}
+
+.introCopy {
+	PADDING-RIGHT: 5px;
+	PADDING-LEFT: 5px;
+	FONT-WEIGHT: bold;
+	FONT-SIZE: 13px;
+	PADDING-BOTTOM: 5px;
+	COLOR: #ffffff;
+	PADDING-TOP: 5px;
+	FONT-FAMILY: Arial, Verdana, Helvetica, sans-serif;
+	BACKGROUND-COLOR: #a2b8c6
+}
+
+.cnt {
+	width: 600px;
+}
+
+ul {
+	list-style-position: outside
+}
+
+.F10 {
+	FONT-SIZE: 11pt;
+	COLOR: #6e6e6e;
+	FONT-FAMILY: Verdana
+}
+
+.F11 {
+	FONT-SIZE: 10pt;
+	COLOR: #6e6e6e;
+	FONT-FAMILY: Verdana
+}
+</style>
+	<font class=""F10"">
+		<table width="" 90%"" align=""center"">
+			<tr>
+				<td><img src=""{urlbase}/content/images/logo.png""></img></td>
+			</tr>
+			<tr>
+				<td><br></br> <br></br> Your GoWallet ID is: <xsl:value-of
+						select=""email""></xsl:value-of> <br></br> <br></br> The password
+					for your GoWallet ID was recently changed. You don''t need to do
+					anything; this message is simply a notification to protect the
+					security of your account. Your new password may take a few moments
+					to become active. If it doesn''t work on your first try, please try
+					it again later. <br></br> <br></br> <B>Didn''t change your
+						password?</B> <br></br> 1. Someone changed your password on <xsl:value-of
+						select=""date""></xsl:value-of> PST. Pease sign in to your
+					GoWallet account to confirm you still have access after the change.
+					<br></br> <br></br> 2. Reset your password <a href=""{urlbase}/{reseturl}"" ><xsl:value-of
+							select=""reseturl""></xsl:value-of></a> from any sign-in screen by
+					clicking the forgotten password link. <br></br> <br></br> OR <br></br>
+					<br></br> Please contact us immediately at <a href=""mailto:customerservice@gowallet.com"">customerservice@gowallet.com</a>
+					<br></br> <br></br> <br></br> Regards,<br></br> GoWallet Customer
+					Care <br></br> <br></br> <font class=""F11""> (This is an
+						automatically generated message. Please do not reply to this
+						message) </font></td>
+			</tr>
+		</table>
+	</font>
+</body>
+		</html>
+	</xsl:template>
+</xsl:stylesheet>

@@ -1,0 +1,121 @@
+INPUT
+{
+  "entityId" : null,
+  "tenantId" : "LZBS6P7Q7B2LF6D6832WQ8YLBC",
+  "creatorId" : "L0YHGW9TTFW7NGPB5PSC8JSY8H",
+  "updaterId" : "STNGNJ4KJFS59SS09B2XG15Y0C",
+  "notes" : "Sample notes for new wallet.",
+  "summary" : {
+    "entityId" : null,
+    "tenantId" : "LZBS6P7Q7B2LF6D6832WQ8YLBC",
+    "ownerId" : "AW9712DP1Y3GFKLTXXRV4TJL4W",
+    "walletNickname" : "Test Update Nickname",
+    "status" : "ACT"
+  },
+  "details" : {
+    "createdTimestamp" : "2012-03-14T00:17:10.823+0000",
+    "updatedTimestamp" : "2012-03-14T00:17:10.823+0000",
+    "additionalAttributes" : [ {
+      "createdTimestamp" : "2012-03-14T00:17:10.823+0000",
+      "updatedTimestamp" : "2012-03-14T00:17:10.823+0000",
+      "id" : null,
+      "name" : "Test Update Type",
+      "type" : "String",
+      "value" : "Primary"
+    }, {
+      "createdTimestamp" : "2012-03-14T00:17:10.823+0000",
+      "updatedTimestamp" : "2012-03-14T00:17:10.823+0000",
+      "id" : null,
+      "name" : "Test Update Location",
+      "type" : "String",
+      "value" : "New York"
+    } ],
+    "productId" : "N5HL26QL6JS6PK6ZD5WBG8R000",
+    "productConfigurationId" : "N7CLD1GR3JYZ7YHS38DLCFV564",
+    "cardsInWallet" : null
+  }
+}
+
+OUTPUT
+READ CREATED WALLET
+{
+  "entityId":"http://localhost:8080/wallet/85PKX8GHBPM7DKBGDPDBQFZMHW",
+  "tenantId":"HPCDKMSV763K2VGHCKQQ09QSGM",
+  "creatorId":"ZPZB7DDS20PNHALMZCBX14RVCM",
+  "updaterId":"ZPZB7DDS20PNHALMZCBX14RVCM",
+  "notes":"Sample notes for new wallet.",
+  "summary":{
+    "entityId":"http://localhost:8080/wallet/85PKX8GHBPM7DKBGDPDBQFZMHW",
+    "tenantId":"HPCDKMSV763K2VGHCKQQ09QSGM",
+    "ownerId":"AW9712DP1Y3GFKLTXXRV4TJL4W",
+    "walletNickname":"Test Update Nickname",
+    "status":"ACT"
+  },
+  "details":{
+    "createdTimestamp":null,
+    "updatedTimestamp":null,
+    "additionalAttributes":[
+      {
+        "createdTimestamp":null,
+        "updatedTimestamp":null,
+        "id":"DP5GVLK9GWDAW7PCBC9485DDZR",
+        "name":"Test Update Type",
+        "type":"String",
+        "value":"Primary"
+      },
+      {
+        "createdTimestamp":null,
+        "updatedTimestamp":null,
+        "id":"M21CSX967BFTJYFGXHV310FQ6W",
+        "name":"Test Update Location",
+        "type":"String",
+        "value":"New York"
+      }
+    ],
+    "productId":"N5HL26QL6JS6PK6ZD5WBG8R000",
+    "productConfigurationId":"N7CLD1GR3JYZ7YHS38DLCFV564",
+    "cardsInWallet":[]
+  }
+}
+
+READ UPDATED SUMMARY
+{
+  "entityId":"http://localhost:8080/wallet/85PKX8GHBPM7DKBGDPDBQFZMHW",
+  "tenantId":"HPCDKMSV763K2VGHCKQQ09QSGM",
+  "creatorId":"ZPZB7DDS20PNHALMZCBX14RVCM",
+  "updaterId":"ZPZB7DDS20PNHALMZCBX14RVCM",
+  "notes":"Sample notes for new wallet.",
+  "summary":{
+    "entityId":"http://localhost:8080/wallet/85PKX8GHBPM7DKBGDPDBQFZMHW",
+    "tenantId":"HPCDKMSV763K2VGHCKQQ09QSGM",
+    "ownerId":"AW9712DP1Y3GFKLTXXRV4TJL4W",
+    "walletNickname":"Modified Test Update Nickname",
+    "status":"SUP"
+  },
+  "details":{
+    "createdTimestamp":null,
+    "updatedTimestamp":null,
+    "additionalAttributes":[
+      {
+        "createdTimestamp":null,
+        "updatedTimestamp":null,
+        "id":"DP5GVLK9GWDAW7PCBC9485DDZR",
+        "name":"Test Update Type",
+        "type":"String",
+        "value":"Primary"
+      },
+      {
+        "createdTimestamp":null,
+        "updatedTimestamp":null,
+        "id":"M21CSX967BFTJYFGXHV310FQ6W",
+        "name":"Test Update Location",
+        "type":"String",
+        "value":"New York"
+      }
+    ],
+    "productId":"N5HL26QL6JS6PK6ZD5WBG8R000",
+    "productConfigurationId":"N7CLD1GR3JYZ7YHS38DLCFV564",
+    "cardsInWallet":[]
+  }
+}
+

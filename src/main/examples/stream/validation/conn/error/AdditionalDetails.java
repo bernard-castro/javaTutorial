@@ -1,0 +1,83 @@
+package stream.validation.conn.error;
+
+public enum AdditionalDetails {
+    A_Z_SIDE_DUPLICATE_PORT("/zSide/accessPoint/port/uuid","Source and Destination Port can not be same"),
+    ASIDE_PORT_COMPATIBILITY_FAILED("/aSide/accessPoint/port/uuid","Port is not compatible for required connection type"),
+    ZSIDE_PORT_COMPATIBILITY_FAILED("/zSide/accessPoint/port/uuid","Port is not compatible for required connection type"),
+    ASIDE_EPL_PORT_CAPACITY_FAILED("/aSide/accessPoint/port/uuid","Given EPL port is already in use for existing connection"),
+    ZSIDE_EPL_PORT_CAPACITY_FAILED("/zSide/accessPoint/port/uuid","Given EPL port is already in use for existing connection"),
+    PLACE_ORDER_CHECK_FAILED("/zSide/accessPoint/port/uuid","Do not have create connection permission on this port"),
+    MISSING_PROFILE_UUID("/zSide/accessPoint/profile/uuid","Missing profileUUID"),
+    MISSING_PLATFORM_UUID("/uuid","Missing platformUUID"),
+    SPEED_VALUE ("/bandwidth","Value should be greater than 0 and less than 10000"),
+    SPEED_NOT_SUPPORTED ("/bandwidth"," Bandwidth value is not supported "),
+    VISIBILITY_CHECK("visibility", " profile visibility is not "),
+    PERMITTED_EMAIL("email"," permitted emails not found "),
+    PAYLOAD_REDUNDANCY_TYPE ("/redundancy/priority","Redundancy is not allowed"),
+    VALIDATION_FAILED_APPROVE_CONNECTION("Only connections with PENDING_APPROVAL status can be used to perform this action","Approve connection validation failed"),
+    VALIDATION_FAILED_REJECT_CONNECTION("Only connections with PENDING_APPROVAL status can be used to perform this action","Reject connection validation failed"),
+    VALIDATION_FAILED_BGP_SYNC_CONNECTION("Only connections with PENDING_BGP_PEERING status can be used to perform this action","Bgp sync connection validation failed"),
+    VALIDATION_FAILED_ACCEPT_DELETE_CONNECTION("Only connections with PENDING_DELETE status can be used to perform this action","Connection deletion acceptance failed"),
+    VALIDATION_FAILED_DELETE_CONNECTION("VALIDATION-FAILED-DELETE-CONNECTION", "Validation failed for delete connection"),
+    PAYLOAD_ZSIDE_ACCESS_POINT_PORT_UUID("/zSide/accessPoint/port/uuid", "zSide port"),
+    PAYLOAD_ZSIDE_ACCESS_POINT_VIRTUAL_DEVICE_UUID("/zSide/accessPoint/virtualDevice/uuid", "zSide virtualDevice"),
+    BANDWIDTH_NOT_SUPPORTED ("/bandwidth"," bandwidth not supported "),
+    AUTH_KEY_REQUIRED("/zSide/accessPoint/authenticationKey"," authentication key is required by service profile "),
+    NO_ACTIVE_CONNECTION_AUTH_KEY("/zSide/accessPoint/authenticationKey","NO-ACTIVE-CONNECTION"),
+    PAYLOAD_NAME ( "/name",""),
+    PAYLOAD_ASIDE_ACCESS_POINT ( "/aSide/accessPoint",""),
+    PAYLOAD_ASIDE_ACCESS_POINT_PORT_UUID ( "/aSide/accessPoint/port/uuid",""),
+    PAYLOAD_ASIDE_ACCESS_POINT_FG_UUID ( "/aSide/accessPoint/gateway/uuid",""),
+    PAYLOAD_ASIDE_ACCESS_POINT_VIRTUAL_DEVICE_UUID ( "/aSide/accessPoint/virtualDevice/uuid",""),
+    PAYLOAD_ASIDE_ACCESS_POINT_VIRTUAL_DEVICE_TYPE ( "/aSide/accessPoint/virtualDevice/type",""),
+    PAYLOAD_ASIDE_ACCESS_POINT_INTERFACE_TYPE ( "/aSide/accessPoint/interface/type",""),
+    PAYLOAD_ASIDE_ACCESS_POINT_INTERFACE_ID ( "/aSide/accessPoint/interface/id",""),
+    PAYLOAD_ASIDE_LINK_PROTOCOL ( "/aSide/accessPoint/linkProtocol", ""),
+    PAYLOAD_BANDWIDTH_PATH ("/bandwidth", "Value should be greater than 0 and less than 10000"),
+    PAYLOAD_ASIDE_LINK_PROTOCOL_TYPE ("/aSide/accessPoint/linkProtocol/type",""),
+    PAYLOAD_ZSIDE_ACCESS_POINT ( "/zSide/accessPoint",""),
+    PAYLOAD_ZSIDE_LINK_PROTOCOL ("/zSide/accessPoint/linkProtocol",""),
+    PAYLOAD_ZSIDE_LINK_PROTOCOL_TYPE ("/zSide/accessPoint/linkProtocol/type",""),
+    PAYLOAD_ZSIDE_VLAN_TAG ("/zSide/accessPoint/linkProtocol/vlanTag",""),
+    PAYLOAD_ZSIDE_S_TAG ("/zSide/accessPoint/linkProtocol/vlanSTag",""),
+    PAYLOAD_ZSIDE_C_TAG ("/zSide/accessPoint/linkProtocol/vlanCTag",""),
+    PAYLOAD_ZSIDE_METRO ("/zSide/accessPoint/location/metroCode",""),
+    PAYLOAD_ZSIDE_PEERING_TYPE ("/zSide/accessPoint/peeringType",""),
+    CANNOT_PERFORM_ACTION("profileuuid",""),
+    PAYLOAD_ZSIDE_SERVICE_PROFILE_UUID("/zSide/accessPoint/profile/uuid",""),
+    PAYLOAD_ZSIDE_SELLER_REGION("/zSide/accessPoint/sellerRegion",""),
+    PAYLOAD_NOTIFICATION("/notifications",""),
+    PAYLOAD_NOTIFICATION_TYPE("/notifications/type",""),
+    PAYLOAD_NOTIFICATION_EMAILS("/notifications/emails",""),
+    REDUNDANCY_GROUP_REQUIRED("/redundancy/group",""),
+    INVALID_REDUNDANCY_PRIORITY("/redundancy/priority",""),
+    PAYLOAD_REJECT_COMMENT("/desc",""),
+    AUTHKEY_VALIDATION_FAIL("/zSide/accessPoint/authenticationKey", ""),
+    CUSTOMER_ASN_FIELD("-/routingProtocol/customerAsn", ""),
+    GLOBAL_ROUTING_FIELD("/zSide/accessPoint/allowGlobalRouting", ""),
+    ROUTING_PROTOCOL_FIELD("/routingProtocol", ""),
+    PAYLOAD_PURCHASE_ORDER_NUMBER("/order/purchaseOrderNumber",""),
+    SERVICE_PROFILE_METADATA("/request/serviceProfile/accessPointTypes/metadata",""),
+    APPROVE_PAYLOAD_ZSIDE_C_TAG ("/data/zSide/accessPoint/linkProtocol/vlanCTag",""),
+    UPDATE_PAYLOAD_VALUE ("/value",""),
+    INVALID_STAGED_UPDATES("", "Connection update status must be in pending approval status to perform this action"),
+    INVITATION_EMAIL("/zSide/invitation/email", " Invitation connection request need a valid invitee email"),
+    FABRIC_GATEWAY_UUID("/aSide/accessPoint/gateway/uuid", ""),
+    VALIDATE_PAYLOAD_AND_FILTER("/filter/and", null),
+    VALIDATE_PAYLOAD_AND_PROPERTY("/filter/and/property", null),
+    CONNECTION_PROJECT("/project/projectId", " invalid project Id "),
+    Z_SIDE_UNTAGGED_DUPLICATE_PORT("/zSide/accessPoint/port/uuid","Given zside port already has active untagged connection"),
+    PAYLOAD_ZSIDE_UNTAGGED_VLAN_TAG ("/zSide/accessPoint/linkProtocol/vlanTag",""),
+    PAYLOAD_ZSIDE_UNTAGGED_VLAN_S_TAG ("/zSide/accessPoint/linkProtocol/vlanSTag",""),
+    PAYLOAD_ZSIDE_UNTAGGED_VLAN_C_TAG ("/zSide/accessPoint/linkProtocol/vlanCTag","");
+
+    public final String property;
+    public final String reason;
+
+    AdditionalDetails(String property,String reason){
+
+        this.property = property;
+        this.reason = reason;
+    }
+
+}

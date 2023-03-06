@@ -1,0 +1,188 @@
+
+<application xmlns="http://wadl.dev.java.net/2009/02"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<grammars></grammars>
+	<resources base="https://10.190.162.141/productManagement/v1/">
+		<resource path="/productLine">
+			<method name="POST">
+				<request>
+					<param name="role" style="header" type="xs:string" />
+					<representation mediaType="application/json" />
+				</request>
+				<response>
+					<representation mediaType="application/json" />
+				</response>
+			</method>
+			<resource path="/{productLineId}">
+				<param name="productLineId" style="template" />
+				<method name="DELETE">
+					<request>
+						<param name="role" style="header" type="xs:string" />
+					</request>
+					<response status="204"></response>
+				</method>
+				<method name="GET">
+					<request></request>
+					<response>
+						<representation mediaType="application/json" />
+					</response>
+				</method>
+				<method name="PUT">
+					<request>
+						<param name="role" style="header" type="xs:string" />
+						<representation mediaType="application/json" />
+					</request>
+					<response>
+						<representation mediaType="application/json" />
+					</response>
+				</method>
+			</resource>
+		</resource>
+		<resource path="/">
+			<resource path="productLines">
+				<method name="GET">
+					<request>
+						<param name="productLineIds" style="query" type="xs:string" />
+						<param name="supportedFeatures" style="query" type="xs:string" />
+						<param name="brandName" style="query" type="xs:string" />
+						<param name="brandId" style="query" />
+						<param name="bin" style="query" type="xs:string" />
+						<param name="first" style="query" default="0" type="xs:string" />
+						<param name="maximum" style="query" default="10" type="xs:string" />
+						<param name="sortKey" style="query" type="xs:string" />
+						<param name="ascending" style="query" default="true" type="xs:string" />
+						<param name="exactMatch" style="query" type="xs:string" />
+						<param name="caseSensitive" style="query" type="xs:string" />
+					</request>
+					<response>
+						<representation mediaType="application/json" />
+					</response>
+				</method>
+			</resource>
+			<resource path="readProductLines">
+				<method name="GET">
+					<request>
+						<param name="first" style="query" default="0" type="xs:string" />
+						<param name="maximum" style="query" default="10" type="xs:string" />
+						<param name="sortKey" style="query" type="xs:string" />
+						<param name="ascending" style="query" default="true" type="xs:string" />
+						<param name="exactMatch" style="query" type="xs:string" />
+						<param name="caseSensitive" style="query" type="xs:string" />
+					</request>
+					<response>
+						<representation mediaType="application/json" />
+					</response>
+				</method>
+			</resource>
+		</resource>
+		<resource path="/product">
+			<method name="POST">
+				<request>
+					<param name="role" style="header" type="xs:string" />
+					<representation mediaType="application/json" />
+					<representation mediaType="application/xml" />
+				</request>
+				<response>
+					<representation mediaType="application/json" />
+					<representation mediaType="application/xml" />
+				</response>
+			</method>
+			<resource path="/{productId}">
+				<param name="productId" style="template" />
+				<method name="GET">
+					<request>
+						<param name="role" style="header" type="xs:string" />
+					</request>
+					<response>
+						<representation mediaType="application/json" />
+						<representation mediaType="application/xml" />
+					</response>
+				</method>
+				<method name="PUT">
+					<request>
+						<param name="role" style="header" type="xs:string" />
+						<representation mediaType="application/json" />
+						<representation mediaType="application/xml" />
+					</request>
+					<response>
+						<representation mediaType="application/json" />
+						<representation mediaType="application/xml" />
+					</response>
+				</method>
+			</resource>
+		</resource>
+		<resource path="/products">
+			<method name="GET">
+				<request>
+					<param name="productIds" style="query" type="xs:string" />
+					<param name="productLineId" style="query" />
+					<param name="provisioningType" style="query" type="xs:string">
+						<option value="PHYSICAL" />
+						<option value="DIGITAL" />
+					</param>
+					<param name="configurationId" style="query" />
+					<param name="itemId" style="query" type="xs:int" />
+					<param name="keyword" style="query" type="xs:string" />
+					<param name="first" style="query" default="0" type="xs:int" />
+					<param name="maximum" style="query" default="10" type="xs:int" />
+					<param name="sortKey" style="query" type="xs:string" />
+					<param name="ascending" style="query" default="true" type="xs:boolean" />
+					<param name="exactMatch" style="query" default="true" type="xs:boolean" />
+					<param name="caseSensitive" style="query" default="true"
+						type="xs:boolean" />
+				</request>
+				<response>
+					<representation mediaType="application/json" />
+					<representation mediaType="application/xml" />
+				</response>
+			</method>
+		</resource>
+		<resource path="/productCategory">
+			<resource path="/{productCategoryId}">
+				<param name="productCategoryId" style="template" />
+				<method name="GET">
+					<request></request>
+					<response>
+						<representation mediaType="application/json" />
+						<representation mediaType="application/xml" />
+					</response>
+				</method>
+			</resource>
+		</resource>
+		<resource path="/productCategories">
+			<method name="GET">
+				<request>
+					<param name="productId" style="query" />
+					<param name="first" style="query" default="0" type="xs:int" />
+					<param name="maximum" style="query" default="10" type="xs:int" />
+					<param name="sortKey" style="query" type="xs:string" />
+					<param name="ascending" style="query" default="true" type="xs:boolean" />
+					<param name="exactMatch" style="query" default="true" type="xs:boolean" />
+					<param name="caseSensitive" style="query" default="true"
+						type="xs:boolean" />
+				</request>
+				<response>
+					<representation mediaType="application/json" />
+					<representation mediaType="application/xml" />
+				</response>
+			</method>
+		</resource>
+		<resource path="/api-docs">
+			<method name="GET">
+				<request></request>
+				<response>
+					<representation mediaType="application/json;charset=utf-8" />
+				</response>
+			</method>
+			<resource path="/{route: .+}">
+				<param name="route" style="template" type="xs:string" />
+				<method name="GET">
+					<request></request>
+					<response>
+						<representation mediaType="application/json;charset=utf-8" />
+					</response>
+				</method>
+			</resource>
+		</resource>
+	</resources>
+</application>

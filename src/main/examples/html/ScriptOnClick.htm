@@ -1,0 +1,85 @@
+<html>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<head>
+
+<style type="text/css">
+.sec-btn {
+	height: 17px;
+	border: 1px solid #4F5B5E;
+	border-top-color: #E7EDEE;
+	border-left-color: #E7EDEE;
+	border-bottom-color: #4F5B5E;
+	border-right-color: #4F5B5E;
+	background-color: #9FB7BD;
+	color: #333333;
+	font-size: 9px;
+	font-weight: bold;
+	font-family: Verdana, sans-serif;
+	text-align: center;
+	cursor: hand;
+	padding-top: 0px;
+	padding-bottom: 0px;
+	padding-right: 2px;
+	padding-left: 2px;
+	overflow: visible;
+}
+
+.sec-btn-disabled {
+	height: 17px;
+	border: 1px solid #4F5B5E;
+	border-top-color: #F3F6F6;
+	border-left-color: #F3F6F6;
+	border-bottom-color: #A7ADAE;
+	border-right-color: #A7ADAE;
+	background-color: #CFDBDE;
+	color: #666666;
+	font-size: 9px;
+	font-weight: bold;
+	font-family: Verdana, sans-serif;
+	text-align: center;
+}
+</style>
+
+<SCRIPT type="text/javascript">
+function enableCheckAllButton(flag) {
+    if (flag) {
+      checkAllButtonLink = document.getElementById("CHECK_ALL_BUTTON_LINK");
+      checkAllButtonLink.disabled = false;
+      checkAllButtonLink.className = "sec-btn";
+      var num = 55;
+      checkAllButtonLink.onclick = function () {showMessage(num, 'ERROR')};
+    } else {
+      checkAllButtonLink = document.getElementById("CHECK_ALL_BUTTON_LINK");
+      // when the button is diabled, reset the href to point to nothing too
+      checkAllButtonLink.disabled = true;
+      checkAllButtonLink.className = "sec-btn-disabled";
+      checkAllButtonLink.onclick=";";
+    }
+}
+
+function showMessage(n, m) {
+	alert('The message number: ' + n + ' with message: ' + m);
+}
+
+</SCRIPT>
+
+</head>
+<body class='' leftmargin='0' topmargin='0' marginheight='0' marginwidth='0'>
+
+<form name="QueryBuilderForm" action="" method="post" charset="UTF-8">
+
+<table width="100%" class="header-ex" border="0" bordercolor="green" cellspacing="0" cellpadding="0">
+	<tr>
+		<td><input type='button' id='CHECK_ALL_BUTTON_LINK' name='CHECK_ALL_BUTTON_LINK' value='Check All' onClick=';' class='sec-btn' />
+		</td>
+	</tr>
+	<tr>
+		<td><input type='button' value='Enable Check All Button' onClick='javascript:enableCheckAllButton(true);' class='sec-btn' />
+		</td>
+		<td><input type='button' value='Disable Check All Button' onClick='javascript:enableCheckAllButton(false);' class='sec-btn' />
+		</td>
+	</tr>
+</table>
+</form>
+</body>
+</html>

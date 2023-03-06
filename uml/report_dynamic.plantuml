@@ -1,0 +1,130 @@
+@startuml
+box "Dynamic Reporting" #lightblue
+  actor Developer #blue
+  control "Columbo\nDynamic Report"
+  collections "property files"
+  participant "Columbo\nEvent\nService"
+  participant "Columbo\nService"
+  database "Cassandra\nDatabase"
+  participant "Columbo\nAnalytics"
+  participant "Log\nFile"
+end box
+
+Developer -> "Columbo\nDynamic Report" : runs script
+
+"Columbo\nDynamic Report" -> "property files" : read"
+"property files" -> "Columbo\nDynamic Report"
+note over "Columbo\nDynamic Report"
+1. select_param_fields - 
+e.eventId, SUBSTR(s.sessiontimestamp,0,10), s.deviceId
+
+2a. date_from - 2018-01-01 00:00:00
+2b. date_to - 2018-10-23 00:00:00
+
+3a. select_query_join1 - 
+SELECT {select_param_fields} 
+FROM session_meta s, event_core_hourly e 
+WHERE s.sessionid = e.sessionid 
+ AND e.telemetricsid = 'PLScanViewController'
+ AND s.appid=466
+ AND s.moduleid=466
+ AND s.sessiontimestamp >= {date_from}
+ AND s.sessiontimestamp < '2018-05-01 00:00:00'
+
+3b. select_query_join2 - 
+SELECT {select_param_fields} 
+FROM session_meta s, event_core_by_minutes e 
+WHERE s.sessionid = e.sessionid 
+ AND e.telemetricsid = 'PLScanViewController'
+ AND s.appid=466
+ AND s.moduleid=466
+ AND s.sessiontimestamp >= '2018-05-01 00:00:00'
+ AND s.sessiontimestamp < {date_to}
+
+3. insert_param_fields - 
+ID, field_01, field_02
+
+4. insert_query_raw
+INSERT INTO 
+dynamic_report_raw_data {insert_param_fields} 
+VALUES {select_param_fields}
+
+5. report_query - 
+SELECT field_01, COUNT(DISTINCT field_02) 
+FROM dynamic_report_raw_data 
+GROUP BY field_01;
+
+6. file_name 
+
+4. days_per_run
+end note
+
+"Columbo\nDynamic Report" -> "Columbo\nEvent\nService" : Check health of ColumboWebReporterConfig
+note over "Columbo\nDynamic Report"
+  -X OPTIONS
+end note
+"Columbo\nEvent\nService" -> "Columbo\nDynamic Report" : OK (200)
+
+"Columbo\nDynamic Report" -> "Columbo\nEvent\nService" : Get Authorization(JWT)
+note over "Columbo\nDynamic Report"
+  -H 'X-Apple-Columbo-ID: x...x'
+end note
+"Columbo\nEvent\nService" -> "Columbo\nDynamic Report" : Authorization(JWT)
+
+loop
+  "Columbo\nDynamic Report" -> "Columbo\nEvent\nService" : Post session 
+  "Columbo\nEvent\nService" -> "Columbo\nDynamic Report" : OK (200)
+  "Columbo\nDynamic Report" -> "Columbo\nEvent\nService" : Post page/s 
+  "Columbo\nEvent\nService" -> "Columbo\nDynamic Report" : OK (200)
+  "Columbo\nDynamic Report" -> "Columbo\nEvent\nService" : Post event/s 
+  "Columbo\nEvent\nService" -> "Columbo\nDynamic Report" : OK (200)
+end
+
+"Columbo\nDynamic Report" -> "Cassandra\nDatabase" : create report
+note over "Cassandra\nDatabase"
+    "appId" : 1111001,
+    "moduleId" : 10,
+    "dayPartition" : "2018-08-14",
+    "startDateTime" : "2018-08-14 23:45:51",
+    "txnSummary : {
+      "verifyReportMap":{}
+      "sessions":[
+        {
+          "sessionId":"588d784b-03bc-4131-99ea-db3aebfb5b72",
+          "events":[...]
+        },
+        {
+         "sessionId":"86b9b6f7-e6da-4ab8-bb8f-a2581e5952cf",
+         "events":[...]
+        }
+      ]
+    }
+end note 
+
+
+Developer -> "Columbo\nDynamic Report" : runs verification
+note over "Columbo\nDynamic Report"
+  with argument "generate" "1111001_10, 1111001_20"
+end note
+"Columbo\nDynamic Report" -> "Columbo\nAnalytics" : Check health of ColumboWebReporterConfig
+note over "Columbo\nDynamic Report"
+  -X OPTIONS
+end note
+
+
+
+
+"Columbo\nDynamic Report" -> "Log\nFile" : print Summary 
+note over "Log\nFile"
+  id=111111
+  totalSessions=8
+  totalEvents=42
+  intervalStartTime=2018-07-26 04:00:00.0
+  intervalEndTime=2018-07-26 05:00:00.0
+  timeZone=GMT
+  appId=10000
+  moduleId=10000
+  status=FINISHED
+end note
+
+@enduml

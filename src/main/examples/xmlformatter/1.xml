@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<dropshiporderconfirmation>
+	<version>1.0</version>
+	<status>rejected</status>
+	<partneridentifier>BESLEW</partneridentifier>
+	<reasonforrejection><![CDATA[cvc-complex-type.2.4.b: The content of element 'orderlineitem' is not complete. One of '{denomination, tax, registeraddress}' is expected.]]></reasonforrejection>
+</dropshiporderconfirmation>
