@@ -1,24 +1,23 @@
 package com.java.review.sccadvent.algorithms;
 
-import org.assertj.core.util.Strings;
-
-import java.util.Arrays;
+import java.util.Objects;
 
 public class WordCount {
 
     public static void main(String args[]) {
         String input = "Test with tab\tand new line\n"
-                + "plus excalamation !and pound # \n"
+                + "plus exclamation !and pound # \n"
                 + "plus percent %and dash - \n"
                 + "plus comma, colon: and a semi colon\n"
                 + "plus apostrophe's\n"
                 + "and 999 las99tly number9.99";
-        System.out.println("Number of words is: " + wordCounter(input));
+
+        System.out.println("\nNumber of words is: " + wordCounter(input));
     }
 
     static long wordCounter(String input) {
         System.out.println("input: " + input);
-        if (Strings.isNullOrEmpty(input)) {
+        if (Objects.isNull(input) || input.isBlank()) {
             return 0;
         }
         /*

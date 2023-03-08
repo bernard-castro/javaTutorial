@@ -17,6 +17,8 @@ public class FileParser {
     public static void main(String[] args) {
         FileParser fileParser = new FileParser();
         var scanner = new Scanner(System.in);
+
+        fileParser.printInstructions();
         String inputFilePath = fileParser.getInputFilePath(scanner);
         if (Objects.isNull(inputFilePath))
             return;
@@ -36,12 +38,25 @@ public class FileParser {
         System.out.println("Success.");
     }
 
+    private void printInstructions() {
+        System.out.println("########################################");
+        System.out.println("Example Inputs");
+        System.out.println("\tA. Input file path");
+        System.out.println("\t\t/Users/bernard.castro/tmp/input.txt");
+        System.out.println("\tB. Output file path");
+        System.out.println("\t\t/Users/bernard.castro/tmp/output.txt");
+        System.out.println("\tC. Output file format");
+        System.out.println("\t\t1 or 2");
+        System.out.println("\t\t\t1 - json format");
+        System.out.println("\t\t\t2 - xml format");
+        System.out.println("########################################");
+    }
+
     private String getInputFilePath(Scanner scanner) {
         // Input file path
-        System.out.println("Please enter the input file path.");
+        System.out.println("\nPlease enter the input file path.");
         String inputFilePath = scanner.next();
 //        String inputFilePath = "/Users/bernard.castro/tmp/input.txt";
-        System.out.println("Entered source file path/name: " + inputFilePath);
         if (!Files.exists(Paths.get(inputFilePath))) {
             System.out.println("Not a valid file path. Goodbye.");
             return null;
@@ -51,10 +66,9 @@ public class FileParser {
 
     private String getOutputFilePath(Scanner scanner) {
         // Output file path
-        System.out.println("Now please enter the output file path.");
+        System.out.println("\nNow please enter the output file path.");
         String outputFilePath = scanner.next();
 //        String outputFilePath = "/Users/bernard.castro/tmp/output.txt";
-        System.out.println("Entered output file path: " + outputFilePath);
         if (!Objects.isNull(outputFilePath) & !outputFilePath.isBlank()) {
             return outputFilePath;
         } else {
@@ -63,10 +77,9 @@ public class FileParser {
     }
 
     private int getOutputFormat(Scanner scanner) {
-        System.out.println("Enter 1 for JSON or 2 for XML output format.");
+        System.out.println("\nLastly, enter 1 for JSON or 2 for XML output format.");
         int outputFormat = scanner.nextInt();
 //        int outputFormat = 2;
-        System.out.println("Entered output format: " + outputFormat);
         if (outputFormat != 1 && outputFormat != 2) {
             System.out.println("Format not supported. Goodbye.");
             return 0;
@@ -83,7 +96,7 @@ public class FileParser {
             e.printStackTrace();
             return "";
         }
-        System.out.println("multiLineInputString:\n" + multiLineInputString);
+        System.out.println("\nmultiLineInputString:\n" + multiLineInputString);
         return multiLineInputString;
 
     }
@@ -132,13 +145,13 @@ public class FileParser {
         if (outputFormat == 1) {
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
             outputString = gson.toJson(employees);
-            System.out.println("json: " + outputString);
+            System.out.println("\njson: " + outputString);
         } else {
             XStream xstream = new XStream();
             xstream.alias("employee", Employee.class);
             xstream.alias("name", Name.class);
             outputString = xstream.toXML(employees);
-            System.out.println("xml: " + outputString);
+            System.out.println("\nxml: " + outputString);
         }
         try {
             Files.writeString(Paths.get(outputFilePath), outputString);
