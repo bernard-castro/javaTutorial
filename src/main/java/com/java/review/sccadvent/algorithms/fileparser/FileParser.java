@@ -2,6 +2,8 @@ package com.java.review.sccadvent.algorithms.fileparser;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.java.review.sccadvent.algorithms.fileparser.model.Employee;
+import com.java.review.sccadvent.algorithms.fileparser.model.Name;
 import com.thoughtworks.xstream.XStream;
 
 import java.io.IOException;
@@ -89,7 +91,7 @@ public class FileParser {
     }
 
     private String readInputFile(String inputFilePath) {
-        String multiLineInputString = null;
+        String multiLineInputString;
         try {
             multiLineInputString = Files.readString(Paths.get(inputFilePath));
         } catch (IOException e) {
@@ -105,7 +107,7 @@ public class FileParser {
         List<Employee> employees = multiLineInputString.lines()
                 .filter(line -> !line.isBlank())
                 .map(String::strip)
-                .map(line -> mapLineToEmployee(line))
+                .map(this::mapLineToEmployee)
                 .collect(Collectors.toList());
 
         writeToFile(outputFormat, outputFilePath, employees);
@@ -129,7 +131,8 @@ public class FileParser {
         } else {
             name.setLast(employeeNameArr[1].strip());
         }
-        employee.setManager(employeeArr[4].strip().toUpperCase().equals("Y"));
+        employee.setEmployeeName(name);
+        employee.setManager(employeeArr[4].strip().equalsIgnoreCase("Y"));
         if (employee.isManager()) {
             String[] employeeIdsArr = employeeArr[5].strip().split(";");
             List<Integer> directReportIds = Arrays.stream(employeeIdsArr)

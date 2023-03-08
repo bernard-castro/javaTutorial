@@ -16,6 +16,7 @@ public class ImageCropper {
         imageCropper.printInstructions();
 
         var scanner = new Scanner(System.in);
+
         String inputFolderPath = imageCropper.getInputFolderPath(scanner);
         if (Objects.isNull(inputFolderPath))
             return;
@@ -75,19 +76,20 @@ public class ImageCropper {
 
     private int getImageWidth(Scanner scanner) {
         System.out.println("\nEnter image width.");
-        int imageWidth = scanner.nextInt();
-        return imageWidth;
+        return scanner.nextInt();
     }
 
     private int getImageHeight(Scanner scanner) {
         System.out.println("\nEnter image height.");
-        int imageHeight = scanner.nextInt();
-        return imageHeight;
+        return scanner.nextInt();
     }
 
     private void cropImages(String inputFolderPath, String outputFolderPath, int imageWidth, int imageHeight) {
 
         File[] filesArr = Paths.get(inputFolderPath).toFile().listFiles();
+        if (Objects.isNull(filesArr)) {
+            return;
+        }
         for (File file : filesArr) {
             System.out.println("file: " + file.getAbsolutePath());
             this.readCropAndWrite(file, outputFolderPath, imageWidth, imageHeight);

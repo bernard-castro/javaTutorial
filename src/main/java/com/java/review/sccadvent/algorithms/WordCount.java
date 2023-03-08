@@ -4,19 +4,20 @@ import java.util.Objects;
 
 public class WordCount {
 
-    public static void main(String args[]) {
-        String input = "Test with tab\tand new line\n"
+    public static void main(String[] args) {
+
+        String inputString = "Test with tab\tand new line\n"
                 + "plus exclamation !and pound # \n"
                 + "plus percent %and dash - \n"
                 + "plus comma, colon: and a semi colon\n"
                 + "plus apostrophe's\n"
                 + "and 999 las99tly number9.99";
 
-        System.out.println("\nNumber of words is: " + wordCounter(input));
+        System.out.println("inputString: " + inputString);
+        System.out.println("\nNumber of words is: " + wordCounter(inputString));
     }
 
     static long wordCounter(String input) {
-        System.out.println("input: " + input);
         if (Objects.isNull(input) || input.isBlank()) {
             return 0;
         }
