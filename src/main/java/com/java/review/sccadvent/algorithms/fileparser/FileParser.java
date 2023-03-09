@@ -6,13 +6,11 @@ import com.java.review.sccadvent.algorithms.fileparser.model.Employee;
 import com.java.review.sccadvent.algorithms.fileparser.model.Name;
 import com.thoughtworks.xstream.XStream;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
-import java.util.Scanner;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class FileParser {
@@ -26,12 +24,14 @@ public class FileParser {
             return;
 
         String outputFilePath = fileParser.getOutputFilePath(scanner);
-        if (outputFilePath.isBlank())
+        if (Objects.isNull(outputFilePath))
             return;
 
         int outputFormat = fileParser.getOutputFormat(scanner);
         if (outputFormat == 0)
             return;
+
+        scanner.close();
 
         String multiLineInputString = fileParser.readInputFile(inputFilePath);
 
@@ -58,9 +58,9 @@ public class FileParser {
         // Input file path
         System.out.println("\nPlease enter the input file path.");
         String inputFilePath = scanner.next();
-//        String inputFilePath = "/Users/bernard.castro/tmp/input.txt";
         if (!Files.exists(Paths.get(inputFilePath))) {
-            System.out.println("Not a valid file path. Goodbye.");
+            System.err.println("Not a valid file path. Exiting.");
+            scanner.close();
             return null;
         }
         return inputFilePath;
@@ -70,24 +70,31 @@ public class FileParser {
         // Output file path
         System.out.println("\nNow please enter the output file path.");
         String outputFilePath = scanner.next();
-//        String outputFilePath = "/Users/bernard.castro/tmp/output.txt";
-        if (!Objects.isNull(outputFilePath) & !outputFilePath.isBlank()) {
-            return outputFilePath;
-        } else {
-            return "";
+        if (!Files.exists(Paths.get(new File(outputFilePath).getParent()))) {
+            System.err.println("Directory does not exists. Exiting.");
+            scanner.close();
+            return null;
         }
+        return outputFilePath;
     }
 
     private int getOutputFormat(Scanner scanner) {
         System.out.println("\nLastly, enter 1 for JSON or 2 for XML output format.");
-        int outputFormat = scanner.nextInt();
-//        int outputFormat = 2;
-        if (outputFormat != 1 && outputFormat != 2) {
-            System.out.println("Format not supported. Goodbye.");
-            return 0;
-        } else {
+        int outputFormat = 0;
+        try {
+            outputFormat = scanner.nextInt();
+        } catch (InputMismatchException e) {
+            //e.printStackTrace();
+            System.err.println("Non integer input. Exiting.");
+            scanner.close();
             return outputFormat;
         }
+        if (outputFormat != 1 && outputFormat != 2) {
+            System.err.println("Only 1 or 2 is allowed. Exiting.");
+            scanner.close();
+            return 0;
+        }
+        return outputFormat;
     }
 
     private String readInputFile(String inputFilePath) {

@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.InputMismatchException;
 import java.util.Objects;
 import java.util.Scanner;
 
@@ -22,7 +23,7 @@ public class ImageCropper {
             return;
 
         String outputFolderPath = imageCropper.getOutputFolderPath(scanner);
-        if (outputFolderPath.isBlank())
+        if (Objects.isNull(outputFolderPath))
             return;
 
         int imageWidth = imageCropper.getImageWidth(scanner);
@@ -33,7 +34,9 @@ public class ImageCropper {
         if (imageHeight == 0)
             return;
 
-        imageCropper.cropImages(inputFolderPath, outputFolderPath, imageWidth, imageHeight);
+        scanner.close();
+
+        imageCropper.processImages(inputFolderPath, outputFolderPath, imageWidth, imageHeight);
 
         System.out.println("Success.");
     }
@@ -57,7 +60,8 @@ public class ImageCropper {
         System.out.println("\nPlease enter the input folder path.");
         String inputFolderPath = scanner.next();
         if (!Files.isDirectory(Paths.get(inputFolderPath))) {
-            System.out.println("Not a valid input folder path. Goodbye.");
+            System.err.println("Not a valid input folder path. Exiting.");
+            scanner.close();
             return null;
         }
         return inputFolderPath;
@@ -67,24 +71,39 @@ public class ImageCropper {
         // Output file path
         System.out.println("\nNow please enter the output folder path.");
         String outputFolderPath = scanner.next();
-        if (!Objects.isNull(outputFolderPath) & !outputFolderPath.isBlank()) {
-            return outputFolderPath;
-        } else {
-            return "";
+        if (!Files.isDirectory(Paths.get(outputFolderPath))) {
+            System.err.println("Not a valid output folder path. Exiting.");
+            scanner.close();
+            return null;
         }
+        return outputFolderPath;
     }
 
     private int getImageWidth(Scanner scanner) {
         System.out.println("\nEnter image width.");
-        return scanner.nextInt();
+        try {
+            return scanner.nextInt();
+        } catch (InputMismatchException e) {
+            //e.printStackTrace();
+            scanner.close();
+            System.err.println("Non integer input. Exiting.");
+            return 0;
+        }
     }
 
     private int getImageHeight(Scanner scanner) {
         System.out.println("\nEnter image height.");
-        return scanner.nextInt();
+        try {
+            return scanner.nextInt();
+        } catch (InputMismatchException e) {
+            //e.printStackTrace();
+            scanner.close();
+            System.err.println("Non integer input. Exiting.");
+            return 0;
+        }
     }
 
-    private void cropImages(String inputFolderPath, String outputFolderPath, int imageWidth, int imageHeight) {
+    private void processImages(String inputFolderPath, String outputFolderPath, int imageWidth, int imageHeight) {
 
         File[] filesArr = Paths.get(inputFolderPath).toFile().listFiles();
         if (Objects.isNull(filesArr)) {
@@ -97,18 +116,15 @@ public class ImageCropper {
     }
 
     private void readCropAndWrite(File file, String outputFolderPath, int imageWidth, int imageHeight) {
-        BufferedImage originalImg;
-        try {
-            originalImg = ImageIO.read(file);
-        } catch (IOException e) {
-            e.printStackTrace();
-            return;
-        }
+        // read
+        BufferedImage originalImg = readImage(file);
         if (Objects.isNull(originalImg)) {
             System.out.println("Not an image.");
             return;
         }
         System.out.println("Original Image Dimension: " + originalImg.getWidth() + " x " + originalImg.getHeight());
+
+        // recalculate width and height, whichever is lower
         if (imageWidth > originalImg.getWidth()) {
             imageWidth = originalImg.getWidth();
         }
@@ -116,12 +132,30 @@ public class ImageCropper {
             imageHeight = originalImg.getHeight();
         }
 
+        // crop starting from 0,0 position
         BufferedImage croppedImage
                 = originalImg.getSubimage(0, 0, imageWidth, imageHeight);
 
         System.out.println("Cropped Image Dimension: "
                 + croppedImage.getWidth() + "x"
                 + croppedImage.getHeight());
+
+        // write to output folder
+        writeImage(croppedImage, outputFolderPath, file);
+    }
+
+    private BufferedImage readImage(File file) {
+        BufferedImage originalImg;
+        try {
+            originalImg = ImageIO.read(file);
+        } catch (IOException e) {
+            e.printStackTrace();
+            originalImg = null;
+        }
+        return originalImg;
+    }
+
+    private void writeImage(BufferedImage croppedImage, String outputFolderPath, File file) {
         try {
             ImageIO.write(croppedImage, "jpg", new File(outputFolderPath, file.getName()));
         } catch (IOException e) {
