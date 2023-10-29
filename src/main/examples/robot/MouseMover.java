@@ -1,4 +1,4 @@
-package bot;
+package robot;
 
 import java.awt.Robot;
 import java.time.LocalDateTime;

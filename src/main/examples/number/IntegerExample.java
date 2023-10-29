@@ -5,7 +5,12 @@ public class IntegerExample {
 	public static void main(String[] args) {
 //		Integer.valueOf("417.0");
 //		Integer.valueOf(null);
-		Double.valueOf("417.0");
+		Double d = Double.valueOf("417.0");
+		System.out.println(d);
+
+		Integer integer = new Integer(0);
+		System.out.println(integer);
+
 	}
 
 }

@@ -1,10 +1,10 @@
-package bot;
+package robot;
 
 import java.awt.AWTException;
 import java.awt.Robot;
 import java.util.Date;
 
-public class ButtonClick {
+public class RobotButtonClick {
 
     public static void main(String[] args) throws AWTException {
 

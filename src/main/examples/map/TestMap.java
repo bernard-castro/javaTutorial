@@ -27,6 +27,10 @@ public class TestMap {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+
+		roleMap.put("Display_Success_Msg", true);
+
+		// if (roleMap.get("Display_Success_Msg"))
 	}
 
 }

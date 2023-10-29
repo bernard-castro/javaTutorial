@@ -1,4 +1,4 @@
-package objectmapper;
+package jackson.objectmapper;
 
 import java.util.HashMap;
 import java.util.Map;
