@@ -1,5 +1,10 @@
 package enum1;
 
+import static org.springframework.http.HttpMethod.GET;
+import static org.springframework.http.HttpMethod.PATCH;
+import static org.springframework.http.HttpMethod.POST;
+import static org.springframework.http.HttpMethod.PUT;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpMethod;
 
@@ -29,38 +34,29 @@ public enum ActionEnum {
     }
 
     public static ActionEnum httpMethod(HttpMethod httpMethod) {
-        switch(httpMethod) {
-        case POST:
+        if (httpMethod.equals(POST)) {
             return CREATE;
-        case GET:
+        } else if (httpMethod.equals(GET)) {
             return READ;
-        case DELETE:
+        } else if (httpMethod.equals(ActionEnum.DELETE)) {
             return DELETE;
-        case PATCH:
-        case PUT:
+        } else if (httpMethod.equals(PATCH) || httpMethod.equals(PUT)) {
             return UPDATE;
-        default:
-            throw new RuntimeException("Action not found");
         }
+        throw new RuntimeException("Action not found");
     }
 
     public static String getIamAction(HttpMethod httpMethod, String resourceType) {
         ActionEnum action;
-        switch(httpMethod) {
-        case POST:
+        if (httpMethod.equals(POST)) {
             action = IAM_CREATE;
-            break;
-        case GET:
+        } else if (httpMethod.equals(GET)) {
             action = IAM_READ;
-            break;
-        case DELETE:
+        } else if (httpMethod.equals(ActionEnum.DELETE)) {
             action = IAM_DELETE;
-            break;
-        case PATCH:
-        case PUT:
+        } else if (httpMethod.equals(PATCH) || httpMethod.equals(PUT)) {
             action = IAM_UPDATE;
-            break;
-        default:
+        } else {
             action = UNKNOWN;
         }
 

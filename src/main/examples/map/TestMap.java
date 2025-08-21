@@ -31,6 +31,9 @@ public class TestMap {
 		roleMap.put("Display_Success_Msg", true);
 
 		// if (roleMap.get("Display_Success_Msg"))
+
+		Map<String, String> sampleMap = new HashMap<>();
+		System.out.println("sampleMap: " + sampleMap);
 	}
 
 }

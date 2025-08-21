@@ -216,6 +216,10 @@
         <!--			<artifactId>jmh-generator-annprocess</artifactId>-->
         <!--			<version>1.35</version>-->
         <!--		</dependency>-->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

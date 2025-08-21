@@ -16,9 +16,17 @@ import org.junit.Test;
 public class OptionalExample {
 
 	@Test
+	public void whenNull() {
+	    Optional<Boolean> empty = Optional.of(Boolean.TRUE);
+		boolean value = empty.orElse(false);
+	    assertTrue(value);
+		Optional<Boolean> dryRun = null;
+	}
+
+	@Test
 	public void whenCreatesEmptyOptional_thenCorrect() {
-	    Optional<String> empty = Optional.empty();
-	    assertFalse(empty.isPresent());
+		Optional<String> empty = Optional.empty();
+		assertFalse(empty.isPresent());
 	}
 
 	@Test
