@@ -11,8 +11,8 @@ public class MinCostPath {
         List<List<Integer>> grid = new ArrayList<>();
         grid.add(List.of(2));
         grid.add(List.of(2));
-        grid.add(List.of(42,93));
-        grid.add(List.of(7,14));
+        grid.add(List.of(42, 93));
+        grid.add(List.of(7, 14));
         System.out.println("findMinCost: " + new MinCostPath().findMinCostPath(grid));
     }
 
@@ -25,10 +25,10 @@ public class MinCostPath {
         N = grid.size();
         M = grid.get(grid.size() - 1).size();
 
-        return findMinCostPathecurse(grid, 0, 0);
+        return findMinCostPathRecurse(grid, 0, 0);
     }
 
-    public int findMinCostPathecurse(List<List<Integer>> grid, int rowIdxX, int colIdxY) {
+    public int findMinCostPathRecurse(List<List<Integer>> grid, int rowIdxX, int colIdxY) {
         // If indices are out of bounds, return a large value
         if (rowIdxX >= N) {
             return Integer.MAX_VALUE;
@@ -47,9 +47,9 @@ public class MinCostPath {
         }
 
         // Recursively calculate minimum cost from all possible paths
-        int right = findMinCostPathecurse(grid, rowIdxX, colIdxY + 1);
-        int down = findMinCostPathecurse(grid, rowIdxX + 1, colIdxY);
-        int diag = findMinCostPathecurse(grid, rowIdxX + 1, colIdxY + 1);
+        int right = findMinCostPathRecurse(grid, rowIdxX, colIdxY + 1);
+        int down = findMinCostPathRecurse(grid, rowIdxX + 1, colIdxY);
+        int diag = findMinCostPathRecurse(grid, rowIdxX + 1, colIdxY + 1);
 
         int best = Math.min(right, Math.min(down, diag));
 
