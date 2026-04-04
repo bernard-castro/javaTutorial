@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Random;
 import java.util.stream.Collectors;
 
-public class RandomEx {
+public class 	RandomEx {
 
 	/**
 	 * @param args
@@ -21,9 +21,10 @@ public class RandomEx {
 		System.out.println(Arrays.stream(arr).boxed().collect(Collectors.toList()));
 
 		// 0 to 2
-		System.out.println("\n" + new Random().nextInt(3));
-		System.out.println("" + new Random().nextInt(3));
-		System.out.println("" + new Random().nextInt(3));
+		System.out.println("0 to 2");
+		System.out.println("\n" + new Random().nextInt(2+1));
+		System.out.println("" + new Random().nextInt(2+1));
+		System.out.println("" + new Random().nextInt(2+1));
 
 		// 5 to 10
 		System.out.println("\n" + (5 + new Random().nextInt(10-5+1)));

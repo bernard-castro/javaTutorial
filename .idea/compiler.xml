@@ -10,9 +10,6 @@
         <module name="javaTutorial" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="javaTutorial1" target="1.6" />
-    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
