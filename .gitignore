@@ -4,4 +4,6 @@
 .settings
 .factorypath
 .project
+.classpath
 .java-version
+dependencyTree.txt
