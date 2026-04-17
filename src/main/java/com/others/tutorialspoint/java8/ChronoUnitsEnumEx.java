@@ -1,0 +1,34 @@
+package com.others.tutorialspoint.java8;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+
+public class ChronoUnitsEnumEx {
+
+    public static void main(String[] args) {
+        ChronoUnitsEnumEx java8tester = new ChronoUnitsEnumEx();
+        java8tester.testChromoUnits();
+    }
+
+    public void testChromoUnits() {
+        //Get the current date
+        LocalDate today = LocalDate.now();
+        System.out.println("Current date: " + today);
+
+        //add 1 week to the current date
+        LocalDate nextWeek = today.plusWeeks(1);
+        System.out.println("Next week: " + nextWeek);
+
+        //add 1 month to the current date
+        LocalDate nextMonth = today.plusMonths(1);
+        System.out.println("Next month: " + nextMonth);
+
+        //add 1 year to the current date
+        LocalDate nextYear = today.plusYears(1);
+        System.out.println("Next year: " + nextYear);
+
+        //add 10 years to the current date
+        LocalDate nextDecade = today.plus(1, ChronoUnit.DECADES);
+        System.out.println("Date after ten year: " + nextDecade);
+    }
+}
