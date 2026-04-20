@@ -33,10 +33,8 @@ public class ValidateSubsequence {
     ) {
         int s = 0;
         int a = 0;
-        int count = 0;
         while (s < sequence.size() && a < array.size()) {
             if (sequence.get(s).intValue() == array.get(a).intValue()) {
-                count++;
                 s++;
             }
             a++;

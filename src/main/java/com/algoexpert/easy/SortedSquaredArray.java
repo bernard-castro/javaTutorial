@@ -9,11 +9,15 @@ Write a function that takes in a non-empty array of integers that are sorted in 
 order and returns a new array of the same length with the squares of the original integers
 also sorted in ascending order.
 
-Sample Input
-array=[1,2,3,5,6,8,9]
-
+Sample Input #1
+    array=[1,2,3,5,6,8,9]
 Sample Output
-[1,4,9,25,36,64,81]
+    [1,4,9,25,36,64,81]
+
+Sample Input #2
+    array=[-4, -1, 2, 3, 4]
+Sample Output #2
+    [1, 4, 9, 16, 16]
  */
 public class SortedSquaredArray {
     public static void main(String[] args) {
@@ -82,19 +86,6 @@ public class SortedSquaredArray {
             } else {
                 squares[i] = leftIdxValue * leftIdxValue;
                 leftIdx++;
-//            } else if (leftIdxValue > rightIdxValue) {
-//                squares[i] = leftIdxValue * leftIdxValue;
-//                leftIdx++;
-//            } else {
-//                if (i > 1) {
-//                    squares[i] = rightIdxValue * rightIdxValue;
-//                    squares[i - 1] = leftIdxValue * leftIdxValue;
-//                    rightIdx--;
-//                    leftIdx++;
-//                    i--;
-//                } else {
-//                    squares[i] = rightIdxValue * rightIdxValue;
-//                }
             }
         }
         return squares;
@@ -112,9 +103,11 @@ public class SortedSquaredArray {
                 smallerValueIdx++;
             } else {
                 sortedSquares[idx] = largerValue * largerValue;
-                largerValueIdx++;
+                largerValueIdx--;
             }
         }
         return sortedSquares;
+
     }
+
 }
