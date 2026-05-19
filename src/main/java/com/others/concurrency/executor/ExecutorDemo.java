@@ -11,4 +11,9 @@ public class ExecutorDemo {
         });
     }
 
+    public static void main(String[] args) {
+        ExecutorDemo executorDemo = new ExecutorDemo();
+        executorDemo.execute();
+    }
+
 }
