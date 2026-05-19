@@ -1,11 +1,11 @@
 package com.bhn.general.entities.jackson;
 
-import org.codehaus.jackson.map.Module;
-import org.codehaus.jackson.map.ObjectMapper;
-import org.codehaus.jackson.map.SerializationConfig;
-import org.codehaus.jackson.map.annotate.JsonSerialize;
+import static com.fasterxml.jackson.databind.SerializationFeature.*;
 
 import com.bhn.general.util.Guid;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.databind.Module;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class EntityObjectMapper extends ObjectMapper {
 
@@ -13,25 +13,26 @@ public class EntityObjectMapper extends ObjectMapper {
         super();
 
         // allow empty beans
-        disable(SerializationConfig.Feature.FAIL_ON_EMPTY_BEANS);
+        disable(FAIL_ON_EMPTY_BEANS);
 
         // write dates out as string (not milliseconds since epoch <- timestamp)
-        disable(SerializationConfig.Feature.WRITE_DATES_AS_TIMESTAMPS);
+        disable(WRITE_DATES_AS_TIMESTAMPS);
 
         // tell Guids to serialize using toString
-        getSerializationConfig().addMixInAnnotations(Guid.class, UseToStringAsValueMixIn.class);
+        addMixIn(Guid.class, UseToStringAsValueMixIn.class);
 
         // don't serialize nulls
-        disable(SerializationConfig.Feature.WRITE_NULL_MAP_VALUES);
-        setSerializationInclusion(JsonSerialize.Inclusion.NON_NULL);
-        
+        //disable(WRITE_NULL_MAP_VALUES);
+        //setSerializationInclusion(JsonSerialize.Inclusion.NON_NULL);
+        setDefaultPropertyInclusion(JsonInclude.Value.construct(JsonInclude.Include.NON_NULL, JsonInclude.Include.NON_NULL));
+
         for (Module module : modules) {
             registerModule(module);
         }
     }
 
     public EntityObjectMapper enableIndent() {
-        enable(SerializationConfig.Feature.INDENT_OUTPUT);
+        enable(INDENT_OUTPUT);
         return this;
     }
 
