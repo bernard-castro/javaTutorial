@@ -1,6 +1,7 @@
 package com.company.ge.changer;
 
-import org.junit.Test;
+
+import org.junit.jupiter.api.Test;
 
 public class MoneyChangerRecurse02Test {
 
@@ -73,9 +74,9 @@ public class MoneyChangerRecurse02Test {
     }
 
     private void print(int[][] results) {
-        System.out.println("");
-        for (int i = 0; i < results.length; i++) {
-            System.out.println(results[i][0] + " : " + results[i][1]);
+        System.out.println();
+        for (int[] result : results) {
+            System.out.println(result[0] + " : " + result[1]);
         }
     }
 

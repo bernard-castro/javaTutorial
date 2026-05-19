@@ -14,7 +14,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import static org.junit.Assert.assertTrue;
+import static org.springframework.test.util.AssertionErrors.assertTrue;
 
 public class Java9Examples {
     // 1. Modularity
@@ -26,7 +26,7 @@ public class Java9Examples {
     }
      */
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Java9Examples java9Ex = new Java9Examples();
         java9Ex.newHttpClient();
         java9Ex.processHandle();
