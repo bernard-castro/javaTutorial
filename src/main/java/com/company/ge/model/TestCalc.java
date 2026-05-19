@@ -1,6 +1,5 @@
 package com.company.ge.model;
 
-import org.junit.Assert;
 import org.junit.Test;
 
 public class TestCalc {

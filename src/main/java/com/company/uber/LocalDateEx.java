@@ -3,14 +3,13 @@ package com.company.uber;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-import org.junit.Assert;
 import org.junit.Test;
 
 public class LocalDateEx {
 
     static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String dateString = "2026-03-27";
         LocalDate result = new LocalDateEx().convertToLocalDate(dateString);
         System.out.println("result: " + result);

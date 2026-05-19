@@ -2,11 +2,10 @@ package com.review.queue;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class DequeBaeldung {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         // LIFO
         Deque<String> myStack = new ArrayDeque<>();
         myStack.push("I am the 1st element.");

@@ -7,21 +7,20 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.TimeZone;
-import java.util.UUID;
+import java.util.*;
 
-import org.apache.commons.lang3.time.StopWatch;
+import org.springframework.util.StopWatch;
 
 public class TelemetricsDriver {
 
-    private static String DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
-    private static String DATE_TIME_ZONE = "UTC";
+    private static final DateTimeFormatter formatDateHourMinutesZeroSeconds = DateTimeFormatter
+            .ofPattern("yyyy-MM-dd HH:mm:00");
+    private static final String DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
+    private static final DateTimeFormatter formatDateTime = DateTimeFormatter.ofPattern(DATE_TIME_FORMAT);
+    private static final String DATE_TIME_ZONE = "UTC";
+    private static final String DATE_TIME_HOUR_MINUTE_FORMAT = "yyyy-MM-dd HH:mm:00";
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String sessionInterval = "-3";
         String retroJobIntervalArg = "1h";
 
@@ -54,7 +53,7 @@ public class TelemetricsDriver {
         // retro processing
         String startDateTime = retroStartDate;
         LocalDateTime localDateTime = convertStringtoDate(startDateTime);
-        localDateTime = localDateTime.plus(Integer.valueOf("1"), ChronoUnit.HOURS);
+        localDateTime = localDateTime.plusHours(Integer.valueOf("1"));
 
         String endDateTime = formatDateTimeHourMinutesToString(localDateTime);
         pojo.setEndDateTime(endDateTime);
@@ -103,9 +102,9 @@ public class TelemetricsDriver {
                 LocalDateTime innerLocalDt = new java.sql.Timestamp(convertStringToDate(startDateTime).getTime())
                         .toLocalDateTime();
                 if (pojo.isMinuteInterval()) {
-                    innerLocalDt = innerLocalDt.plus(Integer.valueOf(pojo.getJobInterval()), ChronoUnit.MINUTES);
+                    innerLocalDt = innerLocalDt.plusMinutes(Integer.valueOf(pojo.getJobInterval()));
                 } else {
-                    innerLocalDt = innerLocalDt.plus(Integer.valueOf(pojo.getJobInterval()), ChronoUnit.HOURS);
+                    innerLocalDt = innerLocalDt.plusHours(Integer.valueOf(pojo.getJobInterval()));
                 }
 
                 endDateTime = formatDateTimeHourMinutesToString(java.sql.Timestamp.valueOf(innerLocalDt));
@@ -137,14 +136,9 @@ public class TelemetricsDriver {
         return jobStatus;
     }
 
-    private static final DateTimeFormatter formatDateTime = DateTimeFormatter.ofPattern(DATE_TIME_FORMAT);
-
     public static LocalDateTime convertStringtoDate(final String startDateTime) {
         return LocalDateTime.parse(startDateTime, formatDateTime.withZone(ZoneId.of(DATE_TIME_ZONE)));
     }
-
-    private static final DateTimeFormatter formatDateHourMinutesZeroSeconds = DateTimeFormatter
-            .ofPattern("yyyy-MM-dd HH:mm:00");
 
     private static String formatDateTimeHourMinutesToString(final LocalDateTime localDateTime) {
         ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.of(DATE_TIME_ZONE));
@@ -170,8 +164,6 @@ public class TelemetricsDriver {
         appSchemaPojo.setAppType("Web");
         return appSchemaPojo;
     }
-
-    private static String DATE_TIME_HOUR_MINUTE_FORMAT = "yyyy-MM-dd HH:mm:00";
 
     private static String formatDateTimeHourMinutesToString(final Date sDate) {
         final DateFormat formatter = new SimpleDateFormat(DATE_TIME_HOUR_MINUTE_FORMAT);

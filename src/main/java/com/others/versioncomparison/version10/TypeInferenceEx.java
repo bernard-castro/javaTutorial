@@ -3,9 +3,10 @@ package com.others.versioncomparison.version10;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+
 
 public class TypeInferenceEx {
 
@@ -15,7 +16,7 @@ public class TypeInferenceEx {
     @Test
     public void whenVarInitWithString_thenGetStringTypeVar() {
         var message = "Hello, Java 10";
-        assertTrue(message instanceof String);
+        assertInstanceOf(String.class, message);
         var idToNameMap = new HashMap<Integer, String>();
 
         // int
@@ -68,7 +69,7 @@ public class TypeInferenceEx {
     public void whenVarInitWithAnonymous_thenGetAnonymousType() {
         var obj = new Object() {
         };
-        assertNotEquals(obj.getClass(), Object.class);
+        assertNotEquals(Object.class, obj.getClass());
         // obj = new Object(); // error: Object cannot be converted to <anonymous Object>
     }
 }

@@ -1,11 +1,10 @@
 package lombok.tostring.json;
 
+import java.io.IOException;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.Test;
-
-import java.io.IOException;
-
-import static org.junit.Assert.assertEquals;
 
 public class LombokDataJsonTest {
 
