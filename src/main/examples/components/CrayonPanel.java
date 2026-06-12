@@ -27,23 +27,37 @@
  * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- */ 
+ */
 
 package components;
 
 import java.awt.*;
-import java.awt.event.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.*;
-import javax.swing.border.*;
-import javax.swing.colorchooser.*;
+import javax.swing.border.Border;
+import javax.swing.colorchooser.AbstractColorChooserPanel;
 
 /* Used by ColorChooserDemo2.java. */
 public class CrayonPanel extends AbstractColorChooserPanel
-                         implements ActionListener {
+        implements ActionListener {
     JToggleButton redCrayon;
     JToggleButton yellowCrayon;
     JToggleButton greenCrayon;
     JToggleButton blueCrayon;
+
+    /**
+     * Returns an ImageIcon, or null if the path was invalid.
+     */
+    protected static ImageIcon createImageIcon(String path) {
+        java.net.URL imgURL = CrayonPanel.class.getResource(path);
+        if (imgURL != null) {
+            return new ImageIcon(imgURL);
+        } else {
+            System.err.println("Couldn't find file: " + path);
+            return null;
+        }
+    }
 
     public void updateChooser() {
         Color color = getColorFromModel();
@@ -72,7 +86,7 @@ public class CrayonPanel extends AbstractColorChooserPanel
             crayon.setBorder(normalBorder);
         } else {
             crayon.setText("Image not found. This is the "
-                           + name + " button.");
+                    + name + " button.");
             crayon.setFont(crayon.getFont().deriveFont(Font.ITALIC));
             crayon.setHorizontalAlignment(JButton.HORIZONTAL);
             crayon.setBorder(BorderFactory.createLineBorder(Color.BLACK));
@@ -85,7 +99,7 @@ public class CrayonPanel extends AbstractColorChooserPanel
         setLayout(new GridLayout(0, 1));
 
         ButtonGroup boxOfCrayons = new ButtonGroup();
-        Border border = BorderFactory.createEmptyBorder(4,4,4,4);
+        Border border = BorderFactory.createEmptyBorder(4, 4, 4, 4);
 
         redCrayon = createCrayon("red", border);
         boxOfCrayons.add(redCrayon);
@@ -104,20 +118,9 @@ public class CrayonPanel extends AbstractColorChooserPanel
         add(blueCrayon);
     }
 
-    /** Returns an ImageIcon, or null if the path was invalid. */
-    protected static ImageIcon createImageIcon(String path) {
-        java.net.URL imgURL = CrayonPanel.class.getResource(path);
-        if (imgURL != null) {
-            return new ImageIcon(imgURL);
-        } else {
-            System.err.println("Couldn't find file: " + path);
-            return null;
-        }
-    }
-
     public void actionPerformed(ActionEvent e) {
         Color newColor = null;
-        String command = ((JToggleButton)e.getSource()).getActionCommand();
+        String command = ((JToggleButton) e.getSource()).getActionCommand();
         if ("green".equals(command))
             newColor = Color.green;
         else if ("red".equals(command))

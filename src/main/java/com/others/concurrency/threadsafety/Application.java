@@ -8,7 +8,7 @@ import com.others.concurrency.threadsafety.services.*;
 
 public class Application {
 
-    public static void main(String[] args) throws InterruptedException, ExecutionException {
+    static void main(String[] args) throws InterruptedException, ExecutionException {
 
         new Thread(() -> {
             System.out.println(MathUtils.factorial(10));
@@ -18,7 +18,7 @@ public class Application {
         }).start();
 
         ExecutorService executorService = Executors.newFixedThreadPool(10);
-        MessageService messageService = new MessageService("Welcome to Baeldung!");
+        MessageService messageService = new MessageService("Welcome to Bernard!");
         Future<String> future1 = executorService.submit(new MessageServiceCallable(messageService));
         Future<String> future2 = executorService.submit(new MessageServiceCallable(messageService));
         System.out.println(future1.get());

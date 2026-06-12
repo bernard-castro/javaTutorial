@@ -11,7 +11,7 @@ public class JavaPrintService {
 
     private static boolean jobRunning = true;
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
 
         // Open the image file
         InputStream is = new BufferedInputStream(new FileInputStream("myfile.pdf"));

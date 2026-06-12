@@ -1,19 +1,18 @@
 package json.gson;
 
+import java.util.HashMap;
+import java.util.Map;
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.google.gson.Gson;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import static org.junit.Assert.*;
-
 public class NeMessagingUtilTest {
 
-    private Gson gson = new Gson();
+    private final Gson gson = new Gson();
 
     @Test
     public void toJsonStringTest_create() {

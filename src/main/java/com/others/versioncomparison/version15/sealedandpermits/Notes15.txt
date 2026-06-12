@@ -1,0 +1,43 @@
+Sealed Classes (JEP 360)
+
+Currently, Java provides no fine-grained control over the inheritance. Access modifiers such as public, protected,
+private, as well as the default package-private, provide very coarse-grained control.
+
+To that end, the goal of sealed classes is to allow individual classes to declare which types may be used as sub-types.
+This also applies to interfaces and determining which types can implement them.
+
+Sealed classes involve two new keywords — sealed and permits:
+
+public abstract sealed class Person
+    permits Employee, Manager {
+
+    //...
+}
+
+In this example, we’ve declared an abstract class named Person. We’ve also specified that the only classes that can
+extend it are Employee and Manager. Extending the sealed class is done just as it is today in Java, using the
+extends keyword:
+
+public final class Employee extends Person {
+}
+
+public non-sealed class Manager extends Person {
+}
+
+It’s important to note that any class that extends a sealed class must itself be declared sealed, non-sealed, or final.
+This ensures the class hierarchy remains finite and known by the compiler.
+
+This finite and exhaustive hierarchy is one of the great benefits of using sealed classes.
+Let’s see an example of this in action:
+
+if (person instanceof Employee) {
+    return ((Employee) person).getEmployeeId();
+}
+else if (person instanceof Manager) {
+    return ((Manager) person).getSupervisorId();
+}
+
+Without a sealed class, the compiler can’t reasonably determine that all possible sub-classes are covered with our
+if-else statements. Without an else clause at the end, the compiler would likely issue a warning indicating our logic
+doesn’t cover every case.
+

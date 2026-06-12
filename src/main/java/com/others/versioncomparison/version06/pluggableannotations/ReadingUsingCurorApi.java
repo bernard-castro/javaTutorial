@@ -1,8 +1,8 @@
 //package com.java.versioncomparison.version06.pluggableannotations;
 //
 //import java.io.*;
-//import javax.xml.stream.*;
-//import javax.xml.stream.events.*;
+//import jakarta.xml.stream.*;
+//import jakarta.xml.stream.events.*;
 //
 //public class ReadingUsingCurorApi {
 //

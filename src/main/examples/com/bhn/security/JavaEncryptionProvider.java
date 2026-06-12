@@ -6,9 +6,7 @@ import craterdog.security.MessageCryptex;
 import craterdog.security.RsaAesMessageCryptex;
 import craterdog.utils.Base32Utils;
 
-public class JavaEncryptionProvider
-
-{
+public class JavaEncryptionProvider {
 
     private static final SecretKey key = EncryptedPropertyConfigurer.key;
     private static final MessageCryptex cryptex = new RsaAesMessageCryptex();

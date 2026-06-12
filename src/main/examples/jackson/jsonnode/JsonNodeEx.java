@@ -1,16 +1,16 @@
 package jackson.jsonnode;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jackson.objectmapper.ObjectMapperUtil;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.collections.CollectionUtils;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import org.apache.commons.collections4.CollectionUtils;
 
 @Slf4j
 public class JsonNodeEx {
@@ -19,7 +19,7 @@ public class JsonNodeEx {
     public static final String ANOTHER_KEY = "ANOTHER_KEY";
     public static final String DUMMY = "DUMMY";
 
-    public static void main(String []args) throws JsonProcessingException {
+    static void main(String[] args) throws JsonProcessingException {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode node = mapper.convertValue("NewName", JsonNode.class);
         log.info("\"{}\"", node);

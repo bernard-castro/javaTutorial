@@ -1,10 +1,10 @@
 package bool;
 
-import org.apache.commons.lang.BooleanUtils;
+import org.apache.commons.lang3.BooleanUtils;
 
 public class BooleanUtilsEx {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String boolStr = "";
         System.out.println(BooleanUtils.toBoolean(boolStr));
     }

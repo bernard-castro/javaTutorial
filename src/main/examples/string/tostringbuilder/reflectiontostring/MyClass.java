@@ -1,9 +1,9 @@
 package string.tostringbuilder.reflectiontostring;
 
-import org.apache.commons.lang.builder.EqualsBuilder;
-import org.apache.commons.lang.builder.HashCodeBuilder;
-import org.apache.commons.lang.builder.ToStringBuilder;
-import org.apache.commons.lang.builder.ToStringStyle;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
 
 class MyClass {
     private String name = null;
@@ -20,11 +20,11 @@ class MyClass {
 
     public String toString() {
         return ToStringBuilder.reflectionToString(this,
-            //ToStringStyle.DEFAULT_STYLE);
-        	//ToStringStyle.MULTI_LINE_STYLE);
-        	//ToStringStyle.NO_FIELD_NAMES_STYLE);
-        	ToStringStyle.SHORT_PREFIX_STYLE);
-        	//ToStringStyle.SIMPLE_STYLE);
+                //ToStringStyle.DEFAULT_STYLE);
+                //ToStringStyle.MULTI_LINE_STYLE);
+                //ToStringStyle.NO_FIELD_NAMES_STYLE);
+                ToStringStyle.SHORT_PREFIX_STYLE);
+        //ToStringStyle.SIMPLE_STYLE);
     }
 
     public int hashCode() {

@@ -1,7 +1,7 @@
 //package com.lowes;
 //
-//import javax.persistence.Entity;
-//import javax.persistence.Id;
+//import jakarta.persistence.Entity;
+//import jakarta.persistence.Id;
 //
 //@Entity(name = "user_table")
 //public class User {

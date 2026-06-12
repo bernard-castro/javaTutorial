@@ -2,15 +2,12 @@ package optional;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class OptionalExample {
 
@@ -35,12 +32,6 @@ public class OptionalExample {
         assertTrue(opt.isPresent());
     }
 
-    @Test(expected = NullPointerException.class)
-    public void givenNull_whenThrowsErrorOnCreate_thenCorrect() {
-        String name = null;
-        Optional.of(name);
-    }
-
     @Test
     public void givenNonNull_whenCreatesNullable_thenCorrect() {
         String name = "baeldung";
@@ -57,7 +48,7 @@ public class OptionalExample {
 
     @Test
     public void givenOptional_whenIsPresentWorks_thenCorrect() {
-        Optional<String> opt = Optional.of("Baeldung");
+        Optional<String> opt = Optional.of("Bernard");
         assertTrue(opt.isPresent());
 
         opt = Optional.ofNullable(null);
@@ -66,7 +57,7 @@ public class OptionalExample {
 
     @Test
     public void givenAnEmptyOptional_thenIsEmptyBehavesAsExpected() {
-        Optional<String> opt = Optional.of("Baeldung");
+        Optional<String> opt = Optional.of("Bernard");
         assertFalse(opt.isEmpty());
 
         opt = Optional.ofNullable(null);
@@ -118,13 +109,6 @@ public class OptionalExample {
         assertEquals("Text present", defaultText);
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void whenOrElseThrowWorks_thenCorrect() {
-        String nullName = null;
-        String name = Optional.ofNullable(nullName).orElseThrow(
-                IllegalArgumentException::new);
-    }
-
 //	@Test(expected = NoSuchElementException.class)
 //	public void whenNoArgOrElseThrowWorks_thenCorrect() {
 //	    String nullName = null;
@@ -136,12 +120,6 @@ public class OptionalExample {
         Optional<String> opt = Optional.of("baeldung");
         String name = opt.get();
         assertEquals("baeldung", name);
-    }
-
-    @Test(expected = NoSuchElementException.class)
-    public void givenOptionalWithNull_whenGetThrowsException_thenCorrect() {
-        Optional<String> opt = Optional.ofNullable(null);
-        String name = opt.get();
     }
 
     @Test

@@ -1,12 +1,9 @@
 package dateandtime;
 
-import java.text.DateFormat;
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
-
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.XMLGregorianCalendar;
@@ -16,9 +13,9 @@ public class GregorianCalendarTest {
     /**
      * @param args
      */
-    public static void main(String[] args) throws ParseException, DatatypeConfigurationException {
+    static void main(String[] args) throws ParseException, DatatypeConfigurationException {
         GregorianCalendar gc = new GregorianCalendar();
-        System.out.println("gc.toString(): " + gc.toString());
+        System.out.println("gc.toString(): " + gc);
         Calendar c = Calendar.getInstance();
         System.out.println("c.toString(): " + c.toString());
 
@@ -31,7 +28,7 @@ public class GregorianCalendarTest {
 
         GregorianCalendar gregory = new GregorianCalendar();
         gregory.setTime(date);
-        System.out.println("gregory.toString(): " + gregory.toString());
+        System.out.println("gregory.toString(): " + gregory);
 
         XMLGregorianCalendar calendar = DatatypeFactory.newInstance().newXMLGregorianCalendar(
                 gregory);

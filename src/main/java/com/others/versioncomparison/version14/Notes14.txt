@@ -1,0 +1,15 @@
+Now Java has made this easier by adding the capability to point out what exactly was null in a given line of code.
+
+For example, consider this simple snippet:
+
+int[] arr = null;
+arr[0] = 1;
+
+Earlier, on running this code, the log would say:
+
+Exception in thread "main" java.lang.NullPointerException
+at com.baeldung.MyClass.main(MyClass.java:27)
+
+But now, given the same scenario, the log might say:
+
+java.lang.NullPointerException: Cannot store to int array because "a" is null

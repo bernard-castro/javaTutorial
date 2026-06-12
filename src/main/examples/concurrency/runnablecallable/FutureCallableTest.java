@@ -5,23 +5,24 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import lombok.extern.slf4j.Slf4j;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 @Slf4j
 public class FutureCallableTest {
 
     private ExecutorService executorService;
 
-    @Before
+    @BeforeEach
     public void setup() {
         executorService = Executors.newSingleThreadExecutor();
     }
 
-    @After
+    @AfterEach
     public void cleanup() {
         executorService.shutdown();
     }
@@ -50,7 +51,7 @@ public class FutureCallableTest {
         }
     }
 
-    @Test(expected = ExecutionException.class)
+    @Test
     public void whenException_ThenCallableThrowsIt() {
 
         FactorialTask task = new FactorialTask(-5);
@@ -67,7 +68,7 @@ public class FutureCallableTest {
         FactorialTask task = new FactorialTask(-5);
         Future<Integer> future = executorService.submit(task);
 
-        assertEquals(false, future.isDone());
+        assertFalse(future.isDone());
     }
 
 

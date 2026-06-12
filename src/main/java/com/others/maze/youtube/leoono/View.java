@@ -45,6 +45,16 @@ public class View extends JFrame {
         System.out.println(path);
     }
 
+    static void main(String[] args) {
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                View view = new View();
+                view.setVisible(true);
+            }
+        });
+    }
+
     @Override
     public void paint(Graphics g) {
         super.paint(g);
@@ -102,15 +112,5 @@ public class View extends JFrame {
             }
         }
         repaint();
-    }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                View view = new View();
-                view.setVisible(true);
-            }
-        });
     }
 }

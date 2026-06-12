@@ -7,11 +7,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 public class VcmDuplicateBag1 {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         method1();
     }
 

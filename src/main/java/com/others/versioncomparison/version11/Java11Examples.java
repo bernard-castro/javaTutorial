@@ -23,12 +23,12 @@ public class Java11Examples {
     // String class: isBlank, lines, strip, stripLeading, stripTrailing, and repeat.
     @Test
     public void stringTest() {
-        String multilineString = "Baeldung helps \n \n developers \n explore Java.";
+        String multilineString = "  Bernard helps \n \n developers \n explore Java.  ";
         List<String> lines = multilineString.lines()
                 .filter(line -> !line.isBlank())
                 .map(String::strip)
                 .collect(Collectors.toList());
-        assertThat(lines).containsExactly("Baeldung helps", "developers", "explore Java.");
+        assertThat(lines).containsExactly("Bernard helps", "developers", "explore Java.");
         String str = "abc";
         String repeatedStr = str.repeat(3);
         assertEquals("abcabcabc", repeatedStr);

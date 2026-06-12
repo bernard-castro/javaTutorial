@@ -27,17 +27,19 @@
  * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- */ 
+ */
 
 package components;
 
 import java.awt.*;
-import java.awt.event.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.*;
-import javax.swing.event.*;
-import javax.swing.colorchooser.*;
+import javax.swing.colorchooser.AbstractColorChooserPanel;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
-/* 
+/*
  * ColorChooserDemo2.java requires these files:
  *   CrayonPanel.java
  *   images/red.gif
@@ -46,8 +48,8 @@ import javax.swing.colorchooser.*;
  *   images/blue.gif
  */
 public class ColorChooserDemo2 extends JPanel
-                               implements ActionListener,
-                                          ChangeListener {
+        implements ActionListener,
+        ChangeListener {
     public JLabel banner;
     public JColorChooser tcc;
 
@@ -56,7 +58,7 @@ public class ColorChooserDemo2 extends JPanel
 
         //Set up banner to use as custom preview panel
         banner = new JLabel("Welcome to the Tutorial Zone!",
-                            JLabel.CENTER);
+                JLabel.CENTER);
         banner.setForeground(Color.yellow);
         banner.setBackground(Color.blue);
         banner.setOpaque(true);
@@ -73,7 +75,7 @@ public class ColorChooserDemo2 extends JPanel
         bcc.addActionListener(this);
         panel.add(bcc);
         panel.setBorder(BorderFactory.createTitledBorder(
-                                "Choose Background Color"));
+                "Choose Background Color"));
 
         //Set up color chooser for setting text color
         tcc = new JColorChooser();
@@ -84,28 +86,13 @@ public class ColorChooserDemo2 extends JPanel
         tcc.setPreviewPanel(new JPanel());
 
         //Override the chooser panels with our own
-        AbstractColorChooserPanel panels[] = { new CrayonPanel() };
+        AbstractColorChooserPanel[] panels = {new CrayonPanel()};
         tcc.setChooserPanels(panels);
         tcc.setColor(banner.getForeground());
 
         add(bannerPanel, BorderLayout.PAGE_START);
         add(panel, BorderLayout.CENTER);
         add(tcc, BorderLayout.PAGE_END);
-    }
-
-    public void actionPerformed(ActionEvent e) {
-        Color newColor = JColorChooser.showDialog(
-                                       ColorChooserDemo2.this,
-                                       "Choose Background Color",
-                                       banner.getBackground());
-        if (newColor != null) {
-            banner.setBackground(newColor);
-        }
-    }
-
-    public void stateChanged(ChangeEvent e) {
-        Color newColor = tcc.getColor();
-        banner.setForeground(newColor);
     }
 
     /**
@@ -128,7 +115,7 @@ public class ColorChooserDemo2 extends JPanel
         frame.setVisible(true);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         //Schedule a job for the event-dispatching thread:
         //creating and showing this application's GUI.
         javax.swing.SwingUtilities.invokeLater(new Runnable() {
@@ -136,5 +123,20 @@ public class ColorChooserDemo2 extends JPanel
                 createAndShowGUI();
             }
         });
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        Color newColor = JColorChooser.showDialog(
+                ColorChooserDemo2.this,
+                "Choose Background Color",
+                banner.getBackground());
+        if (newColor != null) {
+            banner.setBackground(newColor);
+        }
+    }
+
+    public void stateChanged(ChangeEvent e) {
+        Color newColor = tcc.getColor();
+        banner.setForeground(newColor);
     }
 }
