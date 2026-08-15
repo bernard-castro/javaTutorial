@@ -1,71 +1,85 @@
 package jackson;
 
-import org.apache.commons.lang.builder.ToStringBuilder;
-import org.apache.commons.lang.builder.ToStringStyle;
+
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
 
 public class User {
-	public enum Gender {
-		MALE, FEMALE
-	};
+    private Gender _gender;
 
-	public static class Name {
-		private String _first, _last;
+    private Name _name;
+    private boolean _isVerified;
+    private byte[] _userImage;
+    private String[] _messages;
 
-		public String getFirst() {
-			return _first;
-		}
-		public String getLast() {
-			return _last;
-		}
+    public Name getName() {
+        return _name;
+    }
 
-		public void setFirst(String s) {
-			_first = s;
-		}
-		public void setLast(String s) {
-			_last = s;
-		}
-	}
+    public void setName(Name n) {
+        _name = n;
+    }
 
-	private Gender _gender;
-	private Name _name;
-	private boolean _isVerified;
-	private byte[] _userImage;
-	private String[] _messages;
+    public boolean isVerified() {
+        return _isVerified;
+    }
 
-	public Name getName() {
-		return _name;
-	}
-	public boolean isVerified() {
-		return _isVerified;
-	}
-	public Gender getGender() {
-		return _gender;
-	}
-	public byte[] getUserImage() {
-		return _userImage;
-	}
-	public String[] getMessages() {
-		return _messages;
-	}
-	public void setName(Name n) {
-		_name = n;
-	}
-	public void setVerified(boolean b) {
-		_isVerified = b;
-	}
-	public void setGender(Gender g) {
-		_gender = g;
-	}
-	public void setUserImage(byte[] b) {
-		_userImage = b;
-	}
-	public void setMessages(String[] m) {
-		this._messages = m;
-	}
-	@Override
-	public String toString() {
-		return ToStringBuilder.reflectionToString(this,
-				ToStringStyle.SHORT_PREFIX_STYLE);
-	}
+    public void setVerified(boolean b) {
+        _isVerified = b;
+    }
+
+    public Gender getGender() {
+        return _gender;
+    }
+
+    public void setGender(Gender g) {
+        _gender = g;
+    }
+
+    public byte[] getUserImage() {
+        return _userImage;
+    }
+
+    public void setUserImage(byte[] b) {
+        _userImage = b;
+    }
+
+    public String[] getMessages() {
+        return _messages;
+    }
+
+    public void setMessages(String[] m) {
+        this._messages = m;
+    }
+
+    @Override
+    public String toString() {
+        return ToStringBuilder.reflectionToString(this,
+                ToStringStyle.SHORT_PREFIX_STYLE);
+    }
+
+    public enum Gender {
+        MALE, FEMALE
+    }
+
+    public static class Name {
+        private String _first, _last;
+
+        public String getFirst() {
+            return _first;
+        }
+
+        public void setFirst(String s) {
+            _first = s;
+        }
+
+        public String getLast() {
+            return _last;
+        }
+
+        public void setLast(String s) {
+            _last = s;
+        }
+    }
 
 }

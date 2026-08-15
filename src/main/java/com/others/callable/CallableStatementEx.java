@@ -1,4 +1,4 @@
-package com.others.oracle;
+package com.others.callable;
 
 import java.sql.CallableStatement;
 import java.sql.Connection;
@@ -6,10 +6,10 @@ import java.sql.DriverManager;
 
 public class CallableStatementEx {
 
-    public static void main(String[] args) throws Exception {
-        Class.forName("oracle.jdbc.driver.OracleDriver");
+    static void main(String[] args) throws Exception {
+        Class.forName("callable.jdbc.driver.OracleDriver");
         Connection con = DriverManager.getConnection(
-                "jdbc:oracle:thin:@localhost:1521:xe", "system", "oracle");
+                "jdbc:callable:thin:@localhost:1521:xe", "system", "callable");
 
         CallableStatement stmt = con.prepareCall("{call insertR(?,?)}");
         stmt.setInt(1, 1011);

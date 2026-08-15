@@ -2,9 +2,9 @@
 //
 //import java.io.FileReader;
 //
-//import javax.xml.stream.XMLEventReader;
-//import javax.xml.stream.XMLInputFactory;
-//import javax.xml.stream.events.XMLEvent;
+//import jakarta.xml.stream.XMLEventReader;
+//import jakarta.xml.stream.XMLInputFactory;
+//import jakarta.xml.stream.events.XMLEvent;
 //
 //public class ReadingUsingEventIteratorApi {
 //

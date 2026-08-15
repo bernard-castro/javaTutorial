@@ -28,16 +28,17 @@ package awt;
  * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- */ 
+ */
 
 import java.awt.*;
 import javax.swing.*;
-import javax.swing.event.*;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 
-/* ColorChooserDemo.java requires no other files. */
+/* ColorChooserDemo01.java requires no other files. */
 public class ColorChooserDemo01 extends JPanel
-                              implements ChangeListener {
+        implements ChangeListener {
 
     protected JColorChooser tcc;
     protected JLabel banner;
@@ -47,7 +48,7 @@ public class ColorChooserDemo01 extends JPanel
 
         //Set up the banner at the top of the window
         banner = new JLabel("Welcome to the Tutorial Zone!",
-                            JLabel.CENTER);
+                JLabel.CENTER);
         banner.setForeground(Color.yellow);
         banner.setBackground(Color.blue);
         banner.setOpaque(true);
@@ -62,15 +63,10 @@ public class ColorChooserDemo01 extends JPanel
         tcc = new JColorChooser(banner.getForeground());
         tcc.getSelectionModel().addChangeListener(this);
         tcc.setBorder(BorderFactory.createTitledBorder(
-                                             "Choose Text Color"));
+                "Choose Text Color"));
 
         add(bannerPanel, BorderLayout.CENTER);
         add(tcc, BorderLayout.PAGE_END);
-    }
-
-    public void stateChanged(ChangeEvent e) {
-        Color newColor = tcc.getColor();
-        banner.setForeground(newColor);
     }
 
     /**
@@ -80,11 +76,11 @@ public class ColorChooserDemo01 extends JPanel
      */
     private static void createAndShowGUI() {
         //Create and set up the window.
-        JFrame frame = new JFrame("ColorChooserDemo");
+        JFrame frame = new JFrame("ColorChooserDemo01");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         //Create and set up the content pane.
-        JComponent newContentPane = new ColorChooserDemo();
+        JComponent newContentPane = new ColorChooserDemo01();
         newContentPane.setOpaque(true); //content panes must be opaque
         frame.setContentPane(newContentPane);
 
@@ -93,7 +89,7 @@ public class ColorChooserDemo01 extends JPanel
         frame.setVisible(true);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         //Schedule a job for the event-dispatching thread:
         //creating and showing this application's GUI.
         javax.swing.SwingUtilities.invokeLater(new Runnable() {
@@ -101,5 +97,10 @@ public class ColorChooserDemo01 extends JPanel
                 createAndShowGUI();
             }
         });
+    }
+
+    public void stateChanged(ChangeEvent e) {
+        Color newColor = tcc.getColor();
+        banner.setForeground(newColor);
     }
 }

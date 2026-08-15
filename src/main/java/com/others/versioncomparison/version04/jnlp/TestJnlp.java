@@ -7,9 +7,9 @@
 //import java.net.MalformedURLException;
 //import java.net.URL;
 //
-//import javax.jnlp.BasicService;
-//import javax.jnlp.ServiceManager;
-//import javax.jnlp.UnavailableServiceException;
+//import jakarta.jnlp.BasicService;
+//import jakarta.jnlp.ServiceManager;
+//import jakarta.jnlp.UnavailableServiceException;
 //import javax.swing.JButton;
 //import javax.swing.JFrame;
 //import javax.swing.JLabel;

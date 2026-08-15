@@ -7,7 +7,7 @@ import javax.script.ScriptEngineManager;
 
 public class ScriptingLanguage04 {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         ScriptEngineManager mgr = new ScriptEngineManager();
         ScriptEngine engine = mgr.getEngineByName("ECMAScript");

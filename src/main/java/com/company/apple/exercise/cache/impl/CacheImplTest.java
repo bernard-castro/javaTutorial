@@ -1,10 +1,9 @@
 package com.company.apple.exercise.cache.impl;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotSame;
 
-import org.junit.Assert;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
 
 /**
  * Test class of CacheImpl class
@@ -20,26 +19,26 @@ public class CacheImplTest {
         // Create first cache and add an entry
         CacheImpl<String, Integer> cache01 = CacheImpl.getInstance(String.class, Integer.class);
         String key01 = "key01";
-        Integer value01 = new Integer(1);
+        Integer value01 = Integer.valueOf(1);
         cache01.put(key01, value01);
 
         // Create second cache with the same types and add another entry
         CacheImpl<String, Integer> cache02 = CacheImpl.getInstance(String.class, Integer.class);
         String key02 = "key02";
-        Integer value02 = new Integer(2);
+        Integer value02 = Integer.valueOf(2);
         cache02.put("key02", value02);
 
-        assertEquals("Both caches should be equal", cache01, cache02);
+        assertEquals(cache01, cache02, "Both caches should be equal");
 
-        assertEquals("Using key02 in cache01", cache01.get(key02), value02);
+        assertEquals(cache01.get(key02), value02, "Using key02 in cache01");
 
-        assertEquals("Using key01 in cache02", cache02.get(key01), value01);
+        assertEquals(cache02.get(key01), value01, "Using key01 in cache02");
 
-        assertEquals("Values for key01 should be the same", cache01.get(key01), cache02.get(key01));
-        assertEquals("Values for key02 should be the same", cache01.get(key02), cache02.get(key02));
+        assertEquals(cache01.get(key01), cache02.get(key01), "Values for key01 should be the same");
+        assertEquals(cache01.get(key02), cache02.get(key02), "Values for key02 should be the same");
 
-        assertEquals("Size should be 2", 2, cache01.size());
-        assertEquals("Size should be 2", 2, cache02.size());
+        assertEquals(2, cache01.size(), "Size should be 2");
+        assertEquals(2, cache02.size(), "Size should be 2");
     }
 
     /*
@@ -51,26 +50,26 @@ public class CacheImplTest {
         CacheImpl<String, Integer> stringIntegerCache = CacheImpl.getInstance(String.class,
                 Integer.class);
 
-        assertEquals("Instance of the same types should be equal", stringIntegerCache,
-                CacheImpl.getInstance(String.class, Integer.class));
+        assertEquals(stringIntegerCache, CacheImpl.getInstance(String.class, Integer.class),
+                "Instance of the same types should be equal");
 
         // Create second cache with <Integer,String>
         CacheImpl<Integer, String> integerStringCache = CacheImpl.getInstance(Integer.class,
                 String.class);
 
-        assertEquals("Instance of the same types should be equal", integerStringCache,
-                CacheImpl.getInstance(Integer.class, String.class));
+        assertEquals(integerStringCache,
+                CacheImpl.getInstance(Integer.class, String.class), "Instance of the same types should be equal");
 
-        assertNotSame("Both caches with different types should NOT be equal", stringIntegerCache,
-                integerStringCache);
+        assertNotSame(stringIntegerCache,
+                integerStringCache, "Both caches with different types should NOT be equal");
 
         // put key/value pair in first cache
         String key01 = "key01";
-        Integer value01 = new Integer(1);
+        Integer value01 = Integer.valueOf(1);
         stringIntegerCache.put(key01, value01);
 
         // put key/value pair in second cache
-        Integer key02 = new Integer(2);
+        Integer key02 = Integer.valueOf(2);
         String value02 = "value01";
         integerStringCache.put(key02, value02);
 
@@ -86,10 +85,10 @@ public class CacheImplTest {
         CacheImpl<String, Integer> cache = CacheImpl.getInstance(String.class, Integer.class);
 
         String key = "key01";
-        Integer value = new Integer(1);
+        Integer value = Integer.valueOf(1);
         cache.put(key, value);
 
-        Assert.assertTrue("Value should be of type Integer", cache.get(key) instanceof Integer);
+        assertInstanceOf(Integer.class, cache.get(key), "Value should be of type Integer");
 
     }
 
@@ -109,8 +108,8 @@ public class CacheImplTest {
         cache.put("key26", "value26");
         cache.put("key27", "value27");
 
-        assertEquals("Oldest entry was removed in place of key26", null, cache.get("key1"));
-        assertEquals("Next to the Oldest entry was removed in place of key27", null, cache.get("key2"));
+        assertNull("Oldest entry was removed in place of key26", cache.get("key1"));
+        assertNull("Next to the Oldest entry was removed in place of key27", cache.get("key2"));
         for (int i = 3; i <= 27; i++) {
             assertEquals("keys key3 to key27 should exist", "value" + i, cache.get("key" + i));
         }
@@ -165,7 +164,7 @@ public class CacheImplTest {
             e.printStackTrace();
         }
 
-        Assert.assertTrue("Ended without error", true);
+        assertTrue(true, "Ended without error");
     }
 
 }

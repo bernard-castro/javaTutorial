@@ -1,13 +1,13 @@
 package stream.validation.conn;
 
+import java.util.Objects;
+
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import stream.validation.conn.error.AdditionalDetails;
 import stream.validation.conn.error.ConnectionManagementException;
 import stream.validation.conn.error.ErrorResponse;
 import stream.validation.conn.error.ErrorType;
-
-import java.util.Objects;
 
 @Slf4j
 public class CommonValidator {
@@ -43,7 +43,7 @@ public class CommonValidator {
         if (Objects.nonNull(bandwidth) && bandwidth > maxSpeedAllowed) {
             log.error("Invalid Speed in the connectionRequest request - Speed greater than allowed limit. correlationId: {}", request.getConnectionRequest().getCorrelationId());
             throw new ConnectionManagementException(new ErrorResponse(ErrorType.SPEED_LIMIT_EXCEEDED,
-                    "Speed greater than "+ maxSpeedAllowed / 1000000 +" Mbps is not allowed",
+                    "Speed greater than " + maxSpeedAllowed / 1000000 + " Mbps is not allowed",
                     request.getConnectionRequest().getCorrelationId(), AdditionalDetails.PAYLOAD_BANDWIDTH_PATH.property,
                     AdditionalDetails.PAYLOAD_BANDWIDTH_PATH.reason));
         }

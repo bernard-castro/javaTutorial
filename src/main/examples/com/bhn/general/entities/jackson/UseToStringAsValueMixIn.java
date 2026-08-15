@@ -1,9 +1,12 @@
 package com.bhn.general.entities.jackson;
 
-import org.codehaus.jackson.annotate.JsonValue;
+
+import com.fasterxml.jackson.annotation.JsonValue;
 
 public interface UseToStringAsValueMixIn {
 
-    @JsonValue @Override public String toString();
+    @JsonValue
+    @Override
+    String toString();
 
 }

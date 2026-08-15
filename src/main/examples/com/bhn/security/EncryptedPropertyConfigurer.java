@@ -3,14 +3,13 @@ package com.bhn.security;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 
+import craterdog.security.MessageCryptex;
+import craterdog.security.RsaAesMessageCryptex;
 import org.apache.commons.codec.binary.Base64;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 import org.springframework.util.StringValueResolver;
-
-import craterdog.security.MessageCryptex;
-import craterdog.security.RsaAesMessageCryptex;
 
 
 /**
@@ -45,7 +44,7 @@ public class EncryptedPropertyConfigurer extends PropertySourcesPlaceholderConfi
      */
     @Override
     protected void doProcessProperties(ConfigurableListableBeanFactory beanFactoryToProcess,
-            final StringValueResolver valueResolver) {
+                                       final StringValueResolver valueResolver) {
         StringValueResolver valueConvertingResolver = new StringValueResolver() {
             @Override
             public String resolveStringValue(String strVal) {

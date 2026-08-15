@@ -1,7 +1,7 @@
 package string;
 
-import org.apache.commons.lang.builder.ToStringBuilder;
-import org.apache.commons.lang.builder.ToStringStyle;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
 
 public class ToStringBuilderExample {
 
@@ -11,7 +11,7 @@ public class ToStringBuilderExample {
 
     public String printerName;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         ToStringBuilderExample e = new ToStringBuilderExample();
         e.fulfillmentStatus = "ACTIVATED";
         e.activationStatus = "ACTIVATED";

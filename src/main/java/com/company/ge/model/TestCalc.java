@@ -1,7 +1,8 @@
 package com.company.ge.model;
 
-import org.junit.Assert;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
 
 public class TestCalc {
 
@@ -19,7 +20,7 @@ public class TestCalc {
 
         int result = calc.overLappingArea(r1, r2);
 
-        Assert.assertEquals(result, 8);
+        assertEquals(8, result);
     }
 
     @Test
@@ -36,7 +37,7 @@ public class TestCalc {
 
         int result = calc.overLappingArea(r1, r2);
 
-        Assert.assertEquals(result, 0);
+        assertEquals(0, result);
     }
 
     @Test
@@ -53,7 +54,7 @@ public class TestCalc {
 
         int result = calc.overLappingArea(r1, r2);
 
-        Assert.assertEquals(result, 4);
+        assertEquals(4, result);
     }
 
 
@@ -71,7 +72,7 @@ public class TestCalc {
 
         int result = calc.overLappingArea(r1, r2);
 
-        Assert.assertEquals(result, 0);
+        assertEquals(0, result);
     }
 
 

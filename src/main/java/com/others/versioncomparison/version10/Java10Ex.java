@@ -2,10 +2,11 @@ package com.others.versioncomparison.version10;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import static org.hamcrest.CoreMatchers.is;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+
 
 public class Java10Ex {
     // Unmodifiable Collections
@@ -25,13 +26,13 @@ public class Java10Ex {
     }
 
     // toUnmodifiable*()
-    @Test(expected = UnsupportedOperationException.class)
+    @Test()
     public void whenModifyToUnmodifiableList_thenThrowsException() {
         someIntList = List.of(1, 2, 3);
         List<Integer> evenList = someIntList.stream()
                 .filter(i -> i % 2 == 0)
-                .collect(Collectors.toUnmodifiableList());
-        evenList.add(4);
+                .toList();
+        assertThrows(UnsupportedOperationException.class, () -> evenList.add(4));
     }
 
     // Optional*.orElseThrow()

@@ -7,11 +7,12 @@ import java.util.concurrent.Future;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+
 public class RunnableExample {
 
     private static ExecutorService executorService;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         executeTask();
     }
 
@@ -25,6 +26,7 @@ public class RunnableExample {
         executorService.shutdown();
     }
 }
+
 
 class EventLoggingTask implements Runnable {
     private final Logger logger = LoggerFactory.getLogger(EventLoggingTask.class);

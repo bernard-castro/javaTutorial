@@ -1,14 +1,12 @@
 package json.gson;
 
-import org.junit.Rule;
-import org.junit.rules.ExpectedException;
-
 import java.lang.reflect.Field;
 
-public class AbstractTest {
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
+@ExtendWith(SpringExtension.class)
+public class AbstractTest {
 
     protected void setPrivateField(Object objectToUpdate, Object fieldObj, String fieldName) throws NoSuchFieldException, IllegalAccessException {
         Field runtimeParametersField = null;

@@ -13,21 +13,22 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+
 
 public class Java11Examples {
 
     // String class: isBlank, lines, strip, stripLeading, stripTrailing, and repeat.
     @Test
     public void stringTest() {
-        String multilineString = "Baeldung helps \n \n developers \n explore Java.";
+        String multilineString = "  Bernard helps \n \n developers \n explore Java.  ";
         List<String> lines = multilineString.lines()
                 .filter(line -> !line.isBlank())
                 .map(String::strip)
                 .collect(Collectors.toList());
-        assertThat(lines).containsExactly("Baeldung helps", "developers", "explore Java.");
+        assertThat(lines).containsExactly("Bernard helps", "developers", "explore Java.");
         String str = "abc";
         String repeatedStr = str.repeat(3);
         assertEquals("abcabcabc", repeatedStr);

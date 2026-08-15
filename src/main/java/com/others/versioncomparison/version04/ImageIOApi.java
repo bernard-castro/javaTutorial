@@ -8,7 +8,7 @@ import javax.imageio.ImageIO;
 
 public class ImageIOApi {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         BufferedImage image = null;
 

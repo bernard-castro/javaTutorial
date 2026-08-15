@@ -1,16 +1,17 @@
-package com.company.uber;
+package com.util;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+
 
 public class LocalDateEx {
 
     static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String dateString = "2026-03-27";
         LocalDate result = new LocalDateEx().convertToLocalDate(dateString);
         System.out.println("result: " + result);
@@ -39,21 +40,21 @@ public class LocalDateEx {
     @Test
     public void convertToLocalDate() {
         String dateString = "2026-03-28";
-        Assert.assertEquals(dateString, convertToLocalDate(dateString).toString());
+        assertEquals(dateString, convertToLocalDate(dateString).toString());
     }
 
     @Test
     public void subtractDays() {
         String dateString = "2026-03-28";
         String expectedString = "2026-03-26";
-        Assert.assertEquals(expectedString, subtractDays(dateString, 2));
+        assertEquals(expectedString, subtractDays(dateString, 2));
     }
 
     @Test
     public void addDays() {
         String dateString = "2026-03-28";
         String expectedString = "2026-04-01";
-        Assert.assertEquals(expectedString, addDays(dateString, 4));
+        assertEquals(expectedString, addDays(dateString, 4));
     }
 
 }

@@ -12,7 +12,7 @@ import javax.imageio.ImageIO;
 
 public class ImageCropper {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         ImageCropper imageCropper = new ImageCropper();
         imageCropper.printInstructions();
 

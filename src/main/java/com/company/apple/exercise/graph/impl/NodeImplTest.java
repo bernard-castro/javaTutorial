@@ -1,20 +1,13 @@
 package com.company.apple.exercise.graph.impl;
 
-import static org.junit.Assert.assertEquals;
-
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
-import java.util.Set;
-
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.company.apple.exercise.graph.Node;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test class of NodeImpl class
@@ -24,9 +17,8 @@ import com.company.apple.exercise.graph.Node;
  */
 public class NodeImplTest {
 
-    private List<Node> graphOfPeople;
-
     private final int MAX_DEPTH = 7;
+    private List<Node> graphOfPeople;
 
     /*
      *  1 _ 3 _ 5 _ 7 _ 9 _ 11
@@ -35,12 +27,12 @@ public class NodeImplTest {
      *  |/_\|/_\|/_\|/_\|/_\|
      *  2   4   6   8   10  12
      */
-    @Before
+    @BeforeEach
     public void init() {
         graphOfPeople = this.createGraphOfPeople();
     }
 
-    @After
+    @AfterEach
     public void destroy() {
         graphOfPeople = null;
     }
@@ -50,7 +42,7 @@ public class NodeImplTest {
      */
     @Test
     public void containsAtLeast10People() {
-        Assert.assertTrue("Size should be at least 10", 10 <= graphOfPeople.size());
+        assertTrue(10 <= graphOfPeople.size(), "Size should be at least 10");
     }
 
     /*
@@ -60,7 +52,7 @@ public class NodeImplTest {
     @Test
     public void eachNodeHasAtLeastThreeConnections() {
         for (Node node : graphOfPeople) {
-            Assert.assertTrue("Connections should be at least 3", 3 <= node.children().size());
+            assertTrue(3 <= node.children().size(), "Connections should be at least 3");
         }
     }
 
@@ -70,8 +62,7 @@ public class NodeImplTest {
     @Test
     public void cyclic() {
         for (Node node : graphOfPeople) {
-            Assert.assertTrue("Every node should be cyclic",
-                    this.recurseCyclic(node.name(), node.children()));
+            assertTrue(this.recurseCyclic(node.name(), node.children()), "Every node should be cyclic");
         }
     }
 
@@ -115,9 +106,9 @@ public class NodeImplTest {
             }
         }
 
-        assertEquals("Sizes should be equal", expectedList.size(), resultList.size());
+        assertEquals(expectedList.size(), resultList.size(), "Sizes should be equal");
         for (Node nodeTmp : expectedList) {
-            Assert.assertTrue(resultList.contains(nodeTmp));
+            assertTrue(resultList.contains(nodeTmp));
         }
     }
 
@@ -162,9 +153,9 @@ public class NodeImplTest {
             }
         }
 
-        assertEquals("Sizes should be equal", expectedList.size(), resultList.size());
+        assertEquals(expectedList.size(), resultList.size(), "Sizes should be equal");
         for (Node nodeTmp : expectedList) {
-            Assert.assertTrue(resultList.contains(nodeTmp));
+            assertTrue(resultList.contains(nodeTmp));
         }
     }
 
@@ -201,7 +192,7 @@ public class NodeImplTest {
             }
         }
         int depth = node1.connected(node1, node2);
-        assertEquals("NODE01 to NODE03 is 1", 1, depth);
+        assertEquals(1, depth, "NODE01 to NODE03 is 1");
     }
 
     /*
@@ -237,7 +228,7 @@ public class NodeImplTest {
             }
         }
         int depth = node1.connected(node1, node2);
-        assertEquals("NODE01 to NODE06 is 2", 2, depth);
+        assertEquals(2, depth, "NODE01 to NODE06 is 2");
     }
 
     /*
@@ -273,7 +264,7 @@ public class NodeImplTest {
             }
         }
         int depth = node1.connected(node1, node2);
-        assertEquals("NODE01 to NODE11 is 5", 5, depth);
+        assertEquals(5, depth, "NODE01 to NODE11 is 5");
     }
 
     /*
@@ -299,7 +290,7 @@ public class NodeImplTest {
         NodeImpl node2 = new NodeImpl(nodeName2, MAX_DEPTH);
 
         int depth = node1.connected(node1, node2);
-        assertEquals("NODE01 to NODE15 is -1", -1, depth);
+        assertEquals(-1, depth, "NODE01 to NODE15 is -1");
     }
 
     //======================PRIVATE METHODS=================================//

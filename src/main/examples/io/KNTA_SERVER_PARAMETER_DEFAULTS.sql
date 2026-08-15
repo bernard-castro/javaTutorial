@@ -7934,7 +7934,7 @@ INSERT INTO KNTA_SERVER_PARAMETER_DEFAULTS
   ( 'AMERICAN'
   , 1090
   , 'dashboard.Database-Type'
-  , 'oracle'
+  , 'callable'
   , 'database used by dashboard'
   , '7F363FB65DE90A59E0405910091B7FB6'
   , 'Y'

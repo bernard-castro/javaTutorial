@@ -6,17 +6,17 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.TimeZone;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 
 public class GmtTime {
 
-    private static TimeZone gmt = TimeZone.getTimeZone("GMT");
+    private static final TimeZone gmt = TimeZone.getTimeZone("GMT");
 
     /**
      * @param args
      */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Date pstDate = new Date();
         System.out.println(pstDate);
         Date gmtDate = getCurrentGmtTime1();
@@ -27,7 +27,7 @@ public class GmtTime {
 
         Calendar c2 = Calendar.getInstance(gmt);
         String formatPattern = "yyyyMMddHHmmssSSS";
-        String dateStr = "" + c2.get(Calendar.YEAR)
+        String dateStr = c2.get(Calendar.YEAR)
                 + StringUtils.leftPad(String.valueOf(c2.get(Calendar.MONTH) + 1), 2, '0')
                 + StringUtils.leftPad(String.valueOf(c2.get(Calendar.DAY_OF_MONTH)), 2, '0')
                 + StringUtils.leftPad(String.valueOf(c2.get(Calendar.HOUR_OF_DAY)), 2, '0')

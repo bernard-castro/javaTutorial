@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<pre>
+  <code>
+      Option A is correct because it creates a FilteredRowSet, and then sets the SQL command to select all
+        records from the "Employees" table, executes the command, iterates through each row, deletes rows with
+        salary <= 5000, and finally displays the remaining filtered rows. It correctly applies the filter to exclude
+        employees with a salary less than or equal to 5000.
+
+    A
+    FilteredRowSet filteredRowSet = RowSetProvider.newFactory().createFilteredRowSet();
+    filteredRowSet.setCommand("SELECT * FROM Employees");
+    filteredRowSet.execute(conn);
+    while (filteredRowSet.next()) {
+        int salary = filteredRowSet.getInt("salary");
+        if (salary <= 5000) {
+            filteredRowSet.deleteRow();
+        }
+    }
+    filteredRowSet.beforeFirst();
+    while (filteredRowSet.next()) {
+        int id = filteredRowSet.getInt("id");
+        String name = filteredRowSet.getString("name");
+        int salary = filteredRowSet.getInt("salary");
+        System.out.println("ID: " + id + " , Name: " + name + " , Salary: " + salary);
+    }
+
+    Option B is incorrect because it declares a FilteredRowSet as a concrete class instead of
+        using RowSetProvider.newFactory().createFilteredRowSet(). This results in a syntax error.
+
+    B
+    FilteredRowSet filteredRowSet = new FilteredRowSet();
+    filteredRowSet.setCommand("SELECT * FROM employees WHERE salary > 5000");
+    filteredRowSet.execute(conn);
+    while (filteredRowSet.next()) {
+        int id = filteredRowSet.getInt("id");
+        String name = filteredRowSet.getString("name");
+        int salary = filteredRowSet.getInt("salary");
+        System.out.println("ID: " + id + ", Name: " + name + " , Salary:" + salary);
+    }
+
+    Option C is also correct because it creates a FilteredRowSet, sets the SQL command to select records from
+        the "employees" table where salary is greater than 5000, executes the command, and then iterates
+        through the filtered rows to display the data of employees with a salary greater than 5000.
+
+    C
+    FilteredRowSet filteredRowSet = RowSetProvider.newFactory().createFilteredRowSet();
+    filteredRowSet.setCommand("SELECT * FROM employees WHERE salary > 5000");
+    filteredRowSet.execute(conn);
+    filteredRowSet.beforeFirst();
+    while (filteredRowSet.next()) {
+        int id = filteredRowSet.getInt("id");
+        String name = filteredRowSet.getString("name");
+        int salary = filteredRowSet.getInt("salary");
+        System.out.println("ID: " + id + " , Name: " + name + " , Salary: " + salary);
+    }
+
+    Option D is incorrect because it uses the incorrect method filteredRowSet.end() to check the end of the
+        filteredRowSet iteration. The correct method is filteredRowSet().next() to iterate through each row.
+
+    D
+    FilteredRowSet filteredRowSet = RowSetProvider.newFactory().createFilteredRowSet();
+    filteredRowSet.setCommand("SELECT * FROM employees WHERE salary > 5000");
+    filteredRowSet.execute(conn);
+    while (!filteredRowSet.end()) {
+        int id = filteredRowSet.getInt("id");
+        String name = filteredRowSet.getString("name");
+        int salary = filteredRowSet.getInt("salary");
+        System.out.println("ID: " + id + " , Name: " + name + " , Salary: " + salary);
+    }
+
+
+  </code>
+</pre>
+
+
+</body>
+</html>
