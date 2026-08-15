@@ -44,15 +44,15 @@ VALUES (1, NULL, 'Electronics'),
 SELECT *
 FROM categories;
 
-WITH RECURSIVE tree_path AS (SELECT id, parent_id, name, 1 AS depth
-                             FROM categories
-                             WHERE id = 1 -- Starting root node
+WITH RECURSIVE tree_path AS (SELECT c1.id, c1.parent_id, c1.name, 1 AS depth
+                             FROM categories c1
+                             WHERE c1.id = 1 -- Starting root node
 
                              UNION ALL
 
-                             SELECT c.id, c.parent_id, c.name, tp.depth + 1
-                             FROM categories c
-                                      JOIN tree_path tp ON c.parent_id = tp.id)
+                             SELECT c2.id, c2.parent_id, c2.name, tp.depth + 1
+                             FROM categories c2
+                                      JOIN tree_path tp ON c2.parent_id = tp.id)
 SELECT *
 FROM tree_path;
 

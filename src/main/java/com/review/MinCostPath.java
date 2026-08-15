@@ -8,39 +8,31 @@ import java.util.List;
  */
 public class MinCostPath {
 
-    int N;
-    int M;
+    static int N;
+    static int M;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         List<List<Integer>> grid = new ArrayList<>();
         grid.add(List.of(2));
         grid.add(List.of(2));
         grid.add(List.of(42, 93));
         grid.add(List.of(7, 14));
-        System.out.println("findMinCost: " + new MinCostPath().findMinCostPath(grid));
+        System.out.println("findMinCost: " + findMinCostPath(grid));
     }
 
-    public int findMinCostPath(List<List<Integer>> grid) {
+    public static int findMinCostPath(List<List<Integer>> grid) {
         if (null == grid || grid.isEmpty()) return 0;
 
-        N = grid.size();
-        M = grid.get(grid.size() - 1).size();
+        N = grid.size(); // row size
+        M = grid.get(grid.size() - 1).size(); // column size of last row
 
         return findMinCostPathRecurse(grid, 0, 0);
     }
 
-    public int findMinCostPathRecurse(List<List<Integer>> grid, int rowIdxN, int colIdxM) {
+    public static int findMinCostPathRecurse(List<List<Integer>> grid, int rowIdxN, int colIdxM) {
         // If indices are out of bounds, return a large value
-        if (rowIdxN >= N) {
-            return Integer.MAX_VALUE;
-        }
-
-        int currRowSize = grid.get(rowIdxN).size();
-
-        // If indices are out of bounds, return a large value
-        if (colIdxM >= currRowSize) {
-            return Integer.MAX_VALUE;
-        }
+        if (rowIdxN >= N) return Integer.MAX_VALUE;
+        if (colIdxM >= grid.get(rowIdxN).size()) return Integer.MAX_VALUE;
 
         // Base case: bottom cell
         if (rowIdxN == N - 1 && colIdxM == M - 1) {
