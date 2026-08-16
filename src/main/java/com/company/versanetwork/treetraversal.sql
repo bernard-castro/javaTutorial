@@ -22,19 +22,23 @@ FROM employees;
 
 DROP TABLE employees;
 
-WITH RECURSIVE org_chart AS (
-    -- STEP 1: Anchor Member (The starting point)
-    SELECT id, name, manager_id, 1 AS level
-    FROM employees
-    --WHERE id = 1
-    WHERE manager_id is null
 
-    UNION ALL
+WITH RECURSIVE org_chart
+                   AS (
+        -- STEP 1: Anchor Member (The starting point)
+        SELECT *, 1 AS level
+        --SELECT id, name, manager_id, 1 AS level
+        FROM employees
+        WHERE id = 1
+        --WHERE manager_id is null
 
-    -- STEP 2: Recursive Member (The loop)
-    SELECT e.id, e.name, e.manager_id, oc.level + 1
-    FROM employees e
-             INNER JOIN org_chart oc ON e.manager_id = oc.id)
+        UNION ALL
+
+        -- STEP 2: Recursive Member (The loop)
+        SELECT e.*, oc.level + 1
+        --SELECT e.id, e.name, e.manager_id, oc.level + 1
+        FROM employees e
+                 INNER JOIN org_chart oc ON e.manager_id = oc.id)
 -- STEP 3: Execute and output results
 SELECT *
 FROM org_chart;
@@ -66,15 +70,17 @@ DROP TABLE categories;
 
 WITH RECURSIVE product_chart AS (
     -- STEP 1: Anchor Member (The starting point)
-    SELECT id, parent_id, name, 1 AS level
+    SELECT *, 1 AS level
+    --SELECT id, parent_id, name, 1 AS level
     FROM categories
-    --WHERE c1.id = 1 -- Starting root node
-    WHERE parent_id is null -- Starting root node
+    WHERE id = 1 -- Starting root node
+    --WHERE parent_id is null -- Starting root node
 
     UNION ALL
 
     -- STEP 2: Recursive Member (The loop)
-    SELECT c.id, c.parent_id, c.name, pc.level + 1
+    SELECT c.*, pc.level + 1
+    --SELECT c.id, c.parent_id, c.name, pc.level + 1
     FROM categories c
              JOIN product_chart pc ON c.parent_id = pc.id)
 -- STEP 3: Execute and output results
