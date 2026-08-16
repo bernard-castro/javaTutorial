@@ -74,11 +74,17 @@ public class LCATest {
         lca = lowestCommonAncestor(root, D, F);
         assertEquals("A", lca.value);
 
+        lca = lowestCommonAncestor(root, F, G);
+        assertEquals("C", lca.value);
+
         TreeNode lca2 = lowestCommonAncestor2(root, B, I);
         assertEquals("B", lca2.value);
 
         lca2 = lowestCommonAncestor2(root, D, F);
         assertEquals("A", lca2.value);
+
+        lca2 = lowestCommonAncestor2(root, F, G);
+        assertEquals("C", lca2.value);
 
     }
 

@@ -1,29 +1,49 @@
-INSERT INTO employees (name, manager_id)
-VALUES ('Alice', NULL), -- Root node
-       ('Bob', 1),      -- Child of Alice
-       ('Charlie', 1),  -- Child of Alice
-       ('David', 2); -- Child of Bob
 
-SELECT *
-FROM employees;
+/* In PostgreSQL, a WITH RECURSIVE Common Table Expression (CTE) allows you to loop
+   through hierarchical parent-child data—such as organizational charts, file directories,
+   or product categories—until all nested levels are retrieved.
+*/
 
-WITH RECURSIVE employee_tree AS (
-    -- Anchor member: Start with the root node (Alice)
-    SELECT id, name, manager_id, 1 AS depth
-    FROM employees
-    WHERE manager_id IS NULL
+CREATE TABLE employees (
+                             id INT PRIMARY KEY,
+                             name VARCHAR(50),
+                             manager_id INT REFERENCES employees(id)
+);
 
-    UNION ALL
+INSERT INTO employees (id, name, manager_id)
+VALUES
+    (1, 'Alice (CEO)', NULL),  -- Top level
+    (2, 'Bob (VP)', 1),          -- Bob reports to Alice
+    (3, 'Charlie (VP)', 1),      -- Charlie reports to Alice
+    (4, 'David (Manager)', 2),     -- David reports to Bob
+    (5, 'Emma (Intern)', 4);         -- Emma reports to David
 
-    -- Recursive member: Find children of the previous level
-    SELECT e.id, e.name, e.manager_id, et.depth + 1
-    FROM employees e
-             JOIN employee_tree et ON e.manager_id = et.id)
-SELECT *
-FROM employee_tree;
+SELECT * FROM employees;
+
+DROP TABLE employees;
+
+WITH RECURSIVE
+    org_chart AS (
+        -- STEP 1: Anchor Member (The starting point)
+        SELECT id, name, manager_id, 1 AS level
+        FROM employees
+        --WHERE id = 1
+        WHERE manager_id is null
+
+        UNION ALL
+
+        -- STEP 2: Recursive Member (The loop)
+        SELECT e.id, e.name, e.manager_id, oc.level + 1
+        FROM employees e
+                 INNER JOIN org_chart oc ON e.manager_id = oc.id
+    )
+-- STEP 3: Execute and output results
+SELECT * FROM org_chart;
+
 
 
 ------------------------
+
 
 CREATE TABLE categories
 (
@@ -33,35 +53,30 @@ CREATE TABLE categories
 );
 
 INSERT INTO categories
-VALUES (1, NULL, 'Electronics'),
-       (2, 1, 'Smartphones'),
-       (3, 1, 'Laptops'),
-       (4, 2, 'iPhone'),
-       (5, 2, 'Android'),
-       (6, 3, 'MacBook'),
-       (7, 3, 'Microsoft');
+VALUES (1, NULL, 'Electronics'), -- Electronics
+       (2, 1, 'Smartphones'),      -- Smartphones
+       (3, 2, 'iPhone'),             -- iPhone
+       (4, 2, 'Android'),            -- Android
+       (5, 1, 'Laptops'),          -- Laptops
+       (6, 5, 'MacBook'),            -- MacBook
+       (7, 5, 'ThinkPad');           -- ThinkPad
 
-SELECT *
-FROM categories;
+SELECT * FROM categories;
 
-WITH RECURSIVE tree_path AS (SELECT c1.id, c1.parent_id, c1.name, 1 AS depth
-                             FROM categories c1
-                             WHERE c1.id = 1 -- Starting root node
+DROP TABLE  categories;
 
-                             UNION ALL
+WITH RECURSIVE
+    product_chart
+        AS (SELECT id, parent_id, name, 1 AS level
+            FROM categories
+            --WHERE c1.id = 1 -- Starting root node
+            WHERE parent_id is null -- Starting root node
 
-                             SELECT c2.id, c2.parent_id, c2.name, tp.depth + 1
-                             FROM categories c2
-                                      JOIN tree_path tp ON c2.parent_id = tp.id)
-SELECT *
-FROM tree_path;
+            UNION ALL
 
-
-
-
-
-
-
-
-
+            SELECT c.id, c.parent_id, c.name, pc.level + 1
+            FROM categories c
+                     JOIN product_chart pc ON c.parent_id = pc.id
+    )
+SELECT * FROM product_chart;
 
