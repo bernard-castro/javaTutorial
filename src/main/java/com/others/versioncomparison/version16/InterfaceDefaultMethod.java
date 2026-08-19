@@ -1,6 +1,6 @@
 package com.others.versioncomparison.version16;
 
-interface HelloWorld {
+interface InterfaceDefaultMethod {
     default String helloMethod() {
         return "world";
     }

@@ -12,7 +12,7 @@ public class InvokeDefaultMethodsFromProxyInstancesTest {
 
     @Test
     void invokeMethodOnProxy() {
-        Object proxy = Proxy.newProxyInstance(ClassLoader.getSystemClassLoader(), new Class<?>[]{HelloWorld.class},
+        Object proxy = Proxy.newProxyInstance(ClassLoader.getSystemClassLoader(), new Class<?>[]{InterfaceDefaultMethod.class},
                 (prox, method, args) -> {
                     if (method.isDefault()) {
                         return InvocationHandler.invokeDefault(prox, method, args);
