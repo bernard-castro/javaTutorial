@@ -1,5 +1,5 @@
 
-1. Type of Triangle
+--1. Type of Triangle
 
 select case 
         when A+B<=C or A+C<B or B+C<A then 'Not A Triangle'
@@ -10,7 +10,7 @@ select case
 from TRIANGLES
 
 
-2. The PADS
+--2. The PADS
 
 SELECT concat(NAME, "(", substr(OCCUPATION,1,1), ")") FROM OCCUPATIONS ORDER BY NAME ASC;
 
@@ -20,7 +20,7 @@ GROUP BY OCCUPATION
 ORDER BY count(OCCUPATION), OCCUPATION ASC;
 
 
-3. Occupations
+--3. Occupations
 
 SET @dRow = 0, @pRow = 0, @sRow = 0, @aRow = 0;
 
@@ -42,7 +42,7 @@ FROM (
 GROUP BY row;
 
 
-4. Binary Tree Nodes
+--4. Binary Tree Nodes
 
 SELECT CASE
 	WHEN P IS NULL THEN CONCAT(N, ' Root')
