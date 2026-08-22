@@ -1,4 +1,4 @@
-package com.company.uber.businessphone.adevent;
+package com.company.uber.adevent;
 
 // 2. Class to store aggregated metrics
 class Metrics {
