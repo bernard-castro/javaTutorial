@@ -7,14 +7,14 @@ import java.util.StringTokenizer;
 /**
  * The CodeString is pair of strings, one is the meaning
  * displayed to the user and one is the code associated with the meaning.
- *
+ * <p>
  * We use the CodeString everywhere. It is used to represent any code backed value.
- * 
+ * <p>
  * IMPORTANT NOTES:
  * 1) This class is used by the custom ant task called kgenbeans. If you use any objects
- *    in this class for which you have to add import statements, then you will need those
- *    objects to be compiled and present on the class path used by the kgenbeans ant task
- *    so that it can do its job and generate the data and biz bean class files.
+ * in this class for which you have to add import statements, then you will need those
+ * objects to be compiled and present on the class path used by the kgenbeans ant task
+ * so that it can do its job and generate the data and biz bean class files.
  */
 public class CodeString implements Serializable, Cloneable {
 
@@ -49,7 +49,7 @@ public class CodeString implements Serializable, Cloneable {
     /**
      * Construct a CodeString with a null code and null meaning
      **/
-    public CodeString(){
+    public CodeString() {
     }
 
     /**
@@ -58,7 +58,7 @@ public class CodeString implements Serializable, Cloneable {
      * @param meaning the visible value of the CodeString
      */
     public CodeString(String meaning) {
-    	this(meaning, null);
+        this(meaning, null);
     }
 
     /**
@@ -73,10 +73,10 @@ public class CodeString implements Serializable, Cloneable {
      * [smj 2002.01.7]
      *
      * @param meaning the visible value of the CodeString
-     * @param code the hidden code
+     * @param code    the hidden code
      */
     public CodeString(String meaning, Object code) {
-    	this(meaning, code, null);
+        this(meaning, code, null);
     }
 
     public CodeString(String meaning, Object code, Object resourceObject) {
@@ -84,7 +84,7 @@ public class CodeString implements Serializable, Cloneable {
         this.code = code;
         this.resourceObject = resourceObject;
         if (resourceObject != null) {
-        	this.meaning = resourceObject.toString();
+            this.meaning = resourceObject.toString();
         }
     }
 
@@ -94,7 +94,7 @@ public class CodeString implements Serializable, Cloneable {
      * (This method exists because a capsule will loop through its array of field values
      * and call 'toString' on each value to figure out what to display in a CLTable.)
      *
-     * @return      The String meaning, or null if no meaning has been specified.
+     * @return The String meaning, or null if no meaning has been specified.
      */
     public String toString() {
         return getMeaning();
@@ -110,9 +110,9 @@ public class CodeString implements Serializable, Cloneable {
      * @return the visible meaning, empty String if the meaning is null
      */
     public String getMeaning() {
-    	if (resourceObject != null) {
-    		meaning = resourceObject.toString();
-    	}
+        if (resourceObject != null) {
+            meaning = resourceObject.toString();
+        }
         if (meaning == null || meaning.equals("")) {
             return "";
         }
@@ -128,16 +128,14 @@ public class CodeString implements Serializable, Cloneable {
      * @return the visible meaning, empty String if the meaning is null
      */
     public String[] getMeanings(boolean withBlankStrings) {
-    	if (resourceObject != null) {
-    		meaning = resourceObject.toString();
-    	}
+        if (resourceObject != null) {
+            meaning = resourceObject.toString();
+        }
         if (meaning == null) {
             return new String[0];
-        }
-        else if (withBlankStrings) {
+        } else if (withBlankStrings) {
             return MultiUtils.parseWithNull(meaning);
-        }
-        else {
+        } else {
             return MultiUtils.parse(meaning);
         }
     }
@@ -145,6 +143,7 @@ public class CodeString implements Serializable, Cloneable {
 
     /**
      * here is an example of a proper encodedCodeString: "5.6.30011.andrev"
+     *
      * @param encodedCodeString
      * @return String - meaning extracted from the passed in parameter encodedCodeString
      */
@@ -159,12 +158,12 @@ public class CodeString implements Serializable, Cloneable {
      * of returning empty string as the code if it is null. It is in too many
      * places now to change. If you want to use the code as null use getRawCode().
      *
-     * @see #getRawCode()
      * @return the hidden code, empty String if the code is null
+     * @see #getRawCode()
      *
      */
-    public Object getCode(){
-        if (code == null ||(code.toString()).equals("")){
+    public Object getCode() {
+        if (code == null || (code.toString()).equals("")) {
             return "";
         } else {
             return code;
@@ -173,6 +172,7 @@ public class CodeString implements Serializable, Cloneable {
 
     /**
      * here is an example of a proper encodedCodeString: "5.6.30011.andrev"
+     *
      * @param encodedCodeString
      * @return String - code extracted from the passed in parameter encodedCodeString
      */
@@ -185,8 +185,8 @@ public class CodeString implements Serializable, Cloneable {
      * that checks for null and returns empty String if the code is null. This method
      * returns null if the code is null.
      *
-     * @see #getCode()
      * @return the hidden code, null if the code is null
+     * @see #getCode()
      */
     public Object getRawCode() {
         return code;
@@ -195,24 +195,24 @@ public class CodeString implements Serializable, Cloneable {
     /**
      * return the code as an integer (null if null)
      */
-    public Integer getCodeAsInteger(){
-        if (code instanceof Integer){
+    public Integer getCodeAsInteger() {
+        if (code instanceof Integer) {
             return (Integer) code;
         } else {
             String c = getCodeAsString();
-            return (c==null||c.equals(""))?null:new Integer(c);
+            return (c == null || c.equals("")) ? null : Integer.valueOf(c);
         }
     }
 
     /**
      * return the code as a Long (null if null)
      */
-    public Long getCodeAsLong(){
-        if (code instanceof Long){
+    public Long getCodeAsLong() {
+        if (code instanceof Long) {
             return (Long) code;
         } else {
             String c = getCodeAsString();
-            return (c==null||c.equals(""))?null:new Long(c);
+            return (c == null || c.equals("")) ? null : Long.valueOf(c);
         }
     }
 
@@ -220,15 +220,14 @@ public class CodeString implements Serializable, Cloneable {
      * This will return an array of all of the code values as integers (0 length array if null)
      */
     public Integer[] getCodesAsIntegers() {
-        if (code instanceof Integer){
-            return new Integer[] { (Integer)code } ;
-        }
-        else {
+        if (code instanceof Integer) {
+            return new Integer[]{(Integer) code};
+        } else {
             String[] codes = getCodesAsStrings(false);
             Integer[] integers = new Integer[(codes != null) ? codes.length : 0];
 
             for (int i = 0; i < integers.length; i++) {
-                integers[i] = new Integer(codes[i]);
+                integers[i] = Integer.valueOf(codes[i]);
             }
 
             return integers;
@@ -239,29 +238,28 @@ public class CodeString implements Serializable, Cloneable {
      * This will return an array of all of the code values as longs (0 length array if null)
      */
     public Long[] getCodesAsLongs() {
-        if (code instanceof Long){
-            return new Long[] { (Long)code } ;
-        }
-        else {
+        if (code instanceof Long) {
+            return new Long[]{(Long) code};
+        } else {
             String[] codes = getCodesAsStrings(false);
             Long[] longs = new Long[(codes != null) ? codes.length : 0];
 
             for (int i = 0; i < longs.length; i++) {
-                longs[i] = new Long(codes[i]);
+                longs[i] = Long.valueOf(codes[i]);
             }
 
             return longs;
         }
     }
 
-    
+
     /**
      * Get the hidden code as a String
      *
      * @return the hidden code as a String (performs toString on the code)
      */
     public String getCodeAsString() {
-        if (code == null ||(code.toString()).equals("")){
+        if (code == null || (code.toString()).equals("")) {
             return "";
         } else {
             return code.toString();
@@ -275,36 +273,34 @@ public class CodeString implements Serializable, Cloneable {
      * @return the hidden codes as Strings (performs toString on the code and splits it up)
      */
     public String[] getCodesAsStrings(boolean withBlankStrings) {
-        if (code == null ||(code.toString()).equals("")){
+        if (code == null || (code.toString()).equals("")) {
             return new String[0];
-        }
-        else if (withBlankStrings) {
+        } else if (withBlankStrings) {
             return MultiUtils.parseWithNull(code.toString());
-        }
-        else {
+        } else {
             return MultiUtils.parse(code.toString());
         }
     }
 
     /**
      * Compares the argument (CodeString) to this CodeString instance.
-     *
+     * <p>
      * PLEASE BE VERY CAREFUL IF YOU NEED TO MODIFY THIS CODE!  It is old and fragile, and a
      * lot of functionality is built on top of it.  Please note the following strange case:<br>
-     *
+     * <p>
      * If <code>this</code> CodeString has a blank code (empty String), but the argument does not,
      * and the two CodeStrings have equal meanings (including empty Strings), then this will return
      * true.  But the reverse case will return false (the argument has a blank code, but <code>this</code>
      * does not, and both have equal meanings).  So it matters which object you use as <code>this</code>
      * and which as the argument!!<br>
-     *
+     * <p>
      * It does seem unclear what the behavior *should* be - if the meanings are equal, and one of the
      * codes is empty, should the CodeStrings be equal or not?  We tried cleaning this up a while back,
      * and it broke some defaulting logic in drop-down lists.  Seems there is [was?] at least one case
      * that depended on this functionality; tough to tell if there are more...
      *
      * @param o Object to be compared to <code>this</code>.  If not a CodeString, then
-     *         it will always compare to false.
+     *          it will always compare to false.
      * @return boolean true if the CodeStrings are equal.  Seems like the way this works now is:
      * <ol><li>If <code>this</code> CodeString and the argument reference the same object,
      *         then obviously they are equal, so return true.</li>
@@ -330,29 +326,25 @@ public class CodeString implements Serializable, Cloneable {
         if (o instanceof CodeString) {
             // getCode() never returns NULL - see getCode() method.
             Object thisCode = this.getCode();
-            Object newCode = ((CodeString)o).getCode();
+            Object newCode = ((CodeString) o).getCode();
             // getMeaning() never returns NULL - see getMeaning() method.
             String thisMeaning = this.getMeaning();
-            String newMeaning = ((CodeString)o).getMeaning();
+            String newMeaning = ((CodeString) o).getMeaning();
 
-            if ( thisMeaning == MULTI_VALUE_SYM || newMeaning == MULTI_VALUE_SYM) {
+            if (thisMeaning == MULTI_VALUE_SYM || newMeaning == MULTI_VALUE_SYM) {
                 return false; // multi_value objects are never the same, because only one can exist for a field(dropdown)
             }
 
             // if both of the CodeStrings are blank (codes and meanings), then they are equal
             if ("".equals(newCode.toString()) && "".equals(newMeaning) &&
-                "".equals(thisCode.toString()) && "".equals(thisMeaning)) {
+                    "".equals(thisCode.toString()) && "".equals(thisMeaning)) {
                 return true;
-            // Reverted a previous change that had removed 'newCode.equals("")'
-            // check - this caused DPComboBox defaulting not to work correctly!
-            // -Issue # 43965, AMZ 9/12/1999
+                // Reverted a previous change that had removed 'newCode.equals("")'
+                // check - this caused DPComboBox defaulting not to work correctly!
+                // -Issue # 43965, AMZ 9/12/1999
             } else if (!newCode.equals("")) {
-                if ((newCode.toString()).equals(thisCode.toString())) {
-                    return true;
-                }
-            } else if (newMeaning.equals(thisMeaning)) {
-                return true;
-            }
+                return (newCode.toString()).equals(thisCode.toString());
+            } else return newMeaning.equals(thisMeaning);
         }
         return false;
     }
@@ -378,18 +370,18 @@ public class CodeString implements Serializable, Cloneable {
      * @return true if the object is a CodeString that represents a Drive multi-valued field
      */
     public static boolean isMultiValueCS(Object o) {
-        return o instanceof CodeString && ((CodeString)o).isMultiValueCS();
+        return o instanceof CodeString && ((CodeString) o).isMultiValueCS();
     }
 
- 
-    public static CodeString decode(String encodedCodeString){
-    	return decode(encodedCodeString, true);
+
+    public static CodeString decode(String encodedCodeString) {
+        return decode(encodedCodeString, true);
     }
-    	 
+
     /**
      * Decode a String representation of a CodeString. For use in HTML forms and other
      * non-object based systems.
-     *
+     * <p>
      * The CodeString is represented with period seperated lengths
      * encoded in the format: lc.lm.c.m
      * <ul>
@@ -398,9 +390,9 @@ public class CodeString implements Serializable, Cloneable {
      *  <li>c = code string
      *  <li>m = meaning string
      * </ul>
-     *
+     * <p>
      * For example: 4.7.Code.Meaning
-     *
+     * <p>
      * This method also supports multi-value CodeStrings. This means we could handle an
      * encoded String like: 25.34.Code 1#@#Code 2#@# Code 3.Meaning 1#@#Meaning 2#@# Meaning 3.
      * In this case you will get back a CodeString with both code and meaning as a single
@@ -412,16 +404,15 @@ public class CodeString implements Serializable, Cloneable {
      * <b>This method also deEscapes the encoded CodeString from HTML characters</b> So
      * You don't need to do it.
      *
+     * @param encodedCodeString String representation of a CodeString
+     * @param checkTotalLen     boolean check string length with the sum of encoded length
+     * @return the CodeString object represented by the encodedCodeString
      * @see #encode()
      * @see MultiUtils#DELIMITER
-     *
-     * @param encodedCodeString String representation of a CodeString
-     * @param checkTotalLen boolean check string length with the sum of encoded length
-     * @return the CodeString object represented by the encodedCodeString
      */
-    public static CodeString decode(String encodedCodeString, boolean checkTotalLen){
+    public static CodeString decode(String encodedCodeString, boolean checkTotalLen) {
         if (encodedCodeString == null || encodedCodeString.equals("")) {
-            return new CodeString("","");
+            return new CodeString("", "");
         }
 
         String[] values = MultiUtils.parse(encodedCodeString);
@@ -435,14 +426,14 @@ public class CodeString implements Serializable, Cloneable {
         StringBuffer meaning = new StringBuffer(encodedCodeString.length());
 
         // Multi-value, construct a delimited code and meaning
-        for(int i = 0; i < values.length; i++) {
+        for (int i = 0; i < values.length; i++) {
             CodeString cs = decode(values[i], '.', checkTotalLen);
 
             // force a multivalue to be String codes
             code.append(cs.getCodeAsString());
             meaning.append(cs.getMeaning());
 
-            if(i+1 != values.length) {
+            if (i + 1 != values.length) {
                 code.append(MultiUtils.DELIMITER);
                 meaning.append(MultiUtils.DELIMITER);
             }
@@ -455,7 +446,7 @@ public class CodeString implements Serializable, Cloneable {
     /**
      * Internal method for decoding the CodeString. Accepts a delimiter but
      * we all know that the delimiter is going to be a period.
-     *
+     * <p>
      * The CodeString is represented with period seperated lengths
      * encoded in the format: lc.lm.c.m
      * <ul>
@@ -465,22 +456,21 @@ public class CodeString implements Serializable, Cloneable {
      *  <li>m = meaning string
      *  <li>. = delimiter (any delimiter can be used but we always use .)
      * </ul>
-     *
+     * <p>
      * For example: 4.7.Code.Meaning
-     *
+     * <p>
      * Note that the encode method uses '.' so we can't really ever use
      * another delimiter unless we change that structure. But I ask Who really gives
      * a damn if we can change the delimiter easily? Not that important. [smj 2002.12.20]
      *
-     * @see #decode(String)
-     *
      * @param encodedCodeString String representation of a CodeString
-     * @param delimiter the delimiter that delimits the structure of the CodeString
+     * @param delimiter         the delimiter that delimits the structure of the CodeString
      * @return the CodeString object represented by the encodedCodeString
+     * @see #decode(String)
      */
-    private static CodeString decode(String encodedCodeString, char delimiter, boolean checkTotalLen){
-        if(encodedCodeString == null || encodedCodeString.equals("")) {
-            return new CodeString("","");
+    private static CodeString decode(String encodedCodeString, char delimiter, boolean checkTotalLen) {
+        if (encodedCodeString == null || encodedCodeString.equals("")) {
+            return new CodeString("", "");
         }
 
         int codeLen = -1;
@@ -493,10 +483,10 @@ public class CodeString implements Serializable, Cloneable {
         // We escape after encoding so we need to deEscape before
         // decoding to ensure the CodeString string lengths are correct
         String decoded = encodedCodeString;
-        if(!isValidEncodedStringNoDeEscape(encodedCodeString,'.')) {
-        	decoded = StringUtils.deEscapeFromHTML(encodedCodeString);
+        if (!isValidEncodedStringNoDeEscape(encodedCodeString, '.')) {
+            decoded = StringUtils.deEscapeFromHTML(encodedCodeString);
         }
-        try{
+        try {
             StringTokenizer st = new StringTokenizer(decoded, String.valueOf(delimiter));
             if (st.countTokens() > 1) {
                 codeLenLit = st.nextToken();
@@ -507,27 +497,27 @@ public class CodeString implements Serializable, Cloneable {
             codeLen = Integer.parseInt(codeLenLit);
             meaningLen = Integer.parseInt(meaningLenLit);
             totalLength = codeLenLit.length() +
-                          meaningLenLit.length() +
-                          codeLen +
-                          meaningLen +
-                          3;
+                    meaningLenLit.length() +
+                    codeLen +
+                    meaningLen +
+                    3;
 
             // parity check - if length is correct
             // parity check - if location of the third delimiter is correct
 
-	    // Request #149221 -- Added check: 0 < thirdDelimiter < encodedCodeString.length()
-	    // Before was crashing on numbers like -10.8 and -31.29
-	    int thirdDelimiter = codeLenLit.length()+meaningLenLit.length()+2+codeLen;
+            // Request #149221 -- Added check: 0 < thirdDelimiter < encodedCodeString.length()
+            // Before was crashing on numbers like -10.8 and -31.29
+            int thirdDelimiter = codeLenLit.length() + meaningLenLit.length() + 2 + codeLen;
 
             if ((totalLength != decoded.length() && checkTotalLen) ||
-            		thirdDelimiter < 0 || thirdDelimiter >= decoded.length() ||
-            		decoded.charAt(thirdDelimiter) != delimiter) {
-                if(encodedCodeString.indexOf("\r\n")==-1){
+                    thirdDelimiter < 0 || thirdDelimiter >= decoded.length() ||
+                    decoded.charAt(thirdDelimiter) != delimiter) {
+                if (encodedCodeString.indexOf("\r\n") == -1) {
                     // not a properly formatted CodeString (incorrect parity), return a CodeString with the
                     // code and meaning as the String passed to the method
-                    return new CodeString(encodedCodeString,encodedCodeString);
+                    return new CodeString(encodedCodeString, encodedCodeString);
                 } else {
-                	// try decoding again but stip carriage returns first
+                    // try decoding again but stip carriage returns first
                     //
                     // We try this again because of an unfortunate side effect of DOS carriage returns (\r)
                     // (not to be confused with the standard new line, \n). When we display a read-only text
@@ -559,32 +549,32 @@ public class CodeString implements Serializable, Cloneable {
                     // [smj 2002.12.20]
                     //
                     // try decoding again but stip carriage returns first
-                    return CodeString.decode(StringUtils.replaceString(encodedCodeString, "\r\n", "\n"),'.', checkTotalLen);
+                    return CodeString.decode(StringUtils.replaceString(encodedCodeString, "\r\n", "\n"), '.', checkTotalLen);
                 }
             }
-        } catch(NumberFormatException n){
+        } catch (NumberFormatException n) {
             // not a properly formatted CodeString, return a CodeString with the
             // code and meaning as the String passed to the method
-            return new CodeString(encodedCodeString,encodedCodeString);
+            return new CodeString(encodedCodeString, encodedCodeString);
         }
 
         int posOfData = codeLenLit.length() + meaningLenLit.length() + 2;
 
-        if (checkTotalLen){
-        	return new CodeString(
-        			decoded.substring(posOfData+codeLen+1, posOfData+codeLen+1+meaningLen),
-        			decoded.substring(posOfData, posOfData+codeLen));
+        if (checkTotalLen) {
+            return new CodeString(
+                    decoded.substring(posOfData + codeLen + 1, posOfData + codeLen + 1 + meaningLen),
+                    decoded.substring(posOfData, posOfData + codeLen));
         } else {
             return new CodeString(
-                    decoded.trim().substring(posOfData+codeLen+1),
-                    decoded.substring(posOfData, posOfData+codeLen));
+                    decoded.trim().substring(posOfData + codeLen + 1),
+                    decoded.substring(posOfData, posOfData + codeLen));
         }
     }
 
     /**
      * Encode a this CodeString into single encoded String representation. For use
      * in HTML forms and other non-object based systems.
-     *
+     * <p>
      * The CodeString is represented with period seperated lengths
      * encoded in the format: lc.lm.c.m
      * <ul>
@@ -593,9 +583,9 @@ public class CodeString implements Serializable, Cloneable {
      *  <li>c = code string
      *  <li>m = meaning string
      * </ul>
-     *
+     * <p>
      * For example: 4.7.Code.Meaning
-     *
+     * <p>
      * This method also supports multi-value CodeStrings. In this case this method will
      * produce a method like: 25.34.Code 1#@#Code 2#@# Code 3.Meaning 1#@#Meaning 2#@# Meaning 3.
      *
@@ -609,23 +599,21 @@ public class CodeString implements Serializable, Cloneable {
      * this encoding/escaping scheme into account and deEscape any encoded CodeStrings before using them.
      * [smj 2002.12.20]
      *
-     *
-     * @see com.kintana.core.util.StringUtils#escapeForHTML(String,StringBuffer)
-     * @see #decode(String)
-     *
      * @return The encoded String.
+     * @see com.kintana.core.util.StringUtils#escapeForHTML(String, StringBuffer)
+     * @see #decode(String)
      */
     public String encode() {
 
         String stringCode; // string representation of the code
-        if( code == null ) {
+        if (code == null) {
             stringCode = "";
         } else {
             stringCode = code.toString();
         }
-    	if (resourceObject != null) {
-    		meaning = resourceObject.toString();
-    	}
+        if (resourceObject != null) {
+            meaning = resourceObject.toString();
+        }
         return CodeString.encode(stringCode, meaning);
     }
 
@@ -633,7 +621,7 @@ public class CodeString implements Serializable, Cloneable {
      * Encode a this CodeString into single encoded String representation. For use
      * in HTML forms and other non-object based systems. <b>If you have a CodeString
      * object you can use the encode (non-static) class method</b>
-     *
+     * <p>
      * The CodeString is represented with period seperated lengths
      * encoded in the format: lc.lm.c.m
      * <ul>
@@ -642,9 +630,9 @@ public class CodeString implements Serializable, Cloneable {
      *  <li>c = code string
      *  <li>m = meaning string
      * </ul>
-     *
+     * <p>
      * For example: 4.7.Code.Meaning
-     *
+     * <p>
      * This method also supports multi-value CodeStrings. In this case this method will
      * produce a method like: 25.34.Code 1#@#Code 2#@# Code 3.Meaning 1#@#Meaning 2#@# Meaning 3.
      *
@@ -658,33 +646,32 @@ public class CodeString implements Serializable, Cloneable {
      * this encoding/escaping scheme into account and deEscape any encoded CodeStrings before using them.
      * [smj 2002.12.20]
      *
-     *
-     * @see com.kintana.core.util.StringUtils#escapeForHTML(String,StringBuffer)
-     * @see #decode(String)
-     * @see #encode()
-     *
-     * @param code The code portion of a CodeString.
+     * @param code    The code portion of a CodeString.
      * @param meaning The meaning portion of a CodeString.
      * @return The encoded String.
+     * @see com.kintana.core.util.StringUtils#escapeForHTML(String, StringBuffer)
+     * @see #decode(String)
+     * @see #encode()
      */
     public static String encode(String code, String meaning) {
-    	return CodeString.encode(code, meaning, false);
+        return CodeString.encode(code, meaning, false);
     }
+
     /**
      * @param parseWithNull parse multi code string with nulls -- needed when,
-     * for example, the first element is null
+     *                      for example, the first element is null
      */
     public static String encode(String code, String meaning, boolean parseWithNull) {
 
-        if( code == null ) {
+        if (code == null) {
             code = "";
         }
-        if( meaning == null ) {
+        if (meaning == null) {
             meaning = "";
         }
         //System.out.println("encoding '" + code + "' :: '" + meaning + "'");
 
-        int estimate = (int)((code.length() + meaning.length()) * 1.6)+5;
+        int estimate = (int) ((code.length() + meaning.length()) * 1.6) + 5;
 
         StringBuffer encode = new StringBuffer(estimate);
 
@@ -695,11 +682,11 @@ public class CodeString implements Serializable, Cloneable {
             codes = new String[1];
             codes[0] = "";
         } else {
-        	if (parseWithNull) {
-        		codes = MultiUtils.parseWithNull(code);
-        	} else {
-        		codes = MultiUtils.parse(code);
-        	}
+            if (parseWithNull) {
+                codes = MultiUtils.parseWithNull(code);
+            } else {
+                codes = MultiUtils.parse(code);
+            }
         }
         // similar for meaning
         String[] meanings;
@@ -707,14 +694,14 @@ public class CodeString implements Serializable, Cloneable {
             meanings = new String[1];
             meanings[0] = "";
         } else {
-        	if (parseWithNull) {
-        		meanings = MultiUtils.parseWithNull(meaning);
-        	} else {
-        		meanings = MultiUtils.parse(meaning);
-        	}
+            if (parseWithNull) {
+                meanings = MultiUtils.parseWithNull(meaning);
+            } else {
+                meanings = MultiUtils.parse(meaning);
+            }
         }
 
-        for(int i=0; i<codes.length; i++) {
+        for (int i = 0; i < codes.length; i++) {
             encode.append(codes[i].length());
             encode.append('.');
             encode.append(meanings[i].length());
@@ -725,7 +712,7 @@ public class CodeString implements Serializable, Cloneable {
             encode.append('.');
             StringUtils.escapeForHTML(meanings[i], encode);
 
-            if(i+1 != codes.length) {
+            if (i + 1 != codes.length) {
                 encode.append(MultiUtils.DELIMITER);
             }
         }
@@ -733,12 +720,12 @@ public class CodeString implements Serializable, Cloneable {
         return encode.toString();
     }
 
-    
+
     /**
      * This method decodes a string of CodeStrings that concatenated
      * together by ".".  The format is:
      * 5.8.code1.meaning1.5.8.code2.meaning2.0.0..5.8.code4.meaning4
-     *
+     * <p>
      * This format is currently used the table entries to pass column
      * values of each row to server for save. This method will parse
      * the string and return an ArrayList of CodeStrings.
@@ -748,7 +735,7 @@ public class CodeString implements Serializable, Cloneable {
      */
     public static ArrayList decodeCodeStrings(String encodedEscapedString) {
         if (encodedEscapedString == null ||
-            encodedEscapedString.equals("")) {
+                encodedEscapedString.equals("")) {
             return null;
         }
 
@@ -763,11 +750,11 @@ public class CodeString implements Serializable, Cloneable {
 
         try {
             while (startIndex >= 0 && startIndex < encodedString.length()) {
-                StringBuffer code = new StringBuffer("");
-                StringBuffer meaning = new StringBuffer("");
+                StringBuffer code = new StringBuffer();
+                StringBuffer meaning = new StringBuffer();
 
                 startIndex = parseOneCS(startIndex, code, meaning, encodedString, false);
-                if(startIndex == -1) {
+                if (startIndex == -1) {
                     break;
                 }
                 //REQUEST#125580 Check whether this is multi-select autocomplete
@@ -775,20 +762,20 @@ public class CodeString implements Serializable, Cloneable {
                 //startIndex-1 is needed because parseOneCS assumed that the delimiter
                 //is a . not a #@#, and moved to the first char past the . to get the next
                 //codelen. To get the #@#, indexOf needs to back up one char.
-                index = encodedString.indexOf(MultiUtils.DELIMITER, startIndex-1);
+                index = encodedString.indexOf(MultiUtils.DELIMITER, startIndex - 1);
                 //Only if it finds a delimiter right here.
-                while(index != -1 && (index+1 == startIndex)) {
+                while (index != -1 && (index + 1 == startIndex)) {
                     //Move startIndex to the first char past the correct delimiter.
                     startIndex = index + delimiterLen;
                     //Once a code and meaning pair has been pulled from the delimited list
                     //(and appended to the stringbuffers), move startIndex to the first char
                     //of the next codestring (or maybe #@# delimiter).
                     startIndex = parseOneCS(startIndex, code, meaning, encodedString, true);
-                    if(startIndex == -1) {
+                    if (startIndex == -1) {
                         break;
                     }
                     //Find the next delimiter, if there is one.
-                    index = encodedString.indexOf(MultiUtils.DELIMITER, startIndex-1);
+                    index = encodedString.indexOf(MultiUtils.DELIMITER, startIndex - 1);
                 }
                 //Creates a single codestring, even for the multi-value autocomplete
                 codeStrings.add(new CodeString(meaning.toString(), code.toString()));
@@ -803,25 +790,26 @@ public class CodeString implements Serializable, Cloneable {
     /**
      * REQUEST#125580 Parses the code and meaning for a single
      * CodeString from a concatinated group of CodeStrings.
-     * @param startIndex Index of where in the source String
-     * to start parsing
-     * @param code Delimited list of code values for a single
-     * (but potentially multi-select) CodeString.
-     * @param meaning Delimited list of meaning values.for a
-     * single (but potentially multi-select) CodeString.
+     *
+     * @param startIndex    Index of where in the source String
+     *                      to start parsing
+     * @param code          Delimited list of code values for a single
+     *                      (but potentially multi-select) CodeString.
+     * @param meaning       Delimited list of meaning values.for a
+     *                      single (but potentially multi-select) CodeString.
      * @param encodedString Concatinated group of CodeStrings,
-     * delimited by a "." between each encoded CodeString
-     * @param addDelimiter True if the code and meaning buffers
-     * should be creating a delimited list of values (for
-     * multi-select).
+     *                      delimited by a "." between each encoded CodeString
+     * @param addDelimiter  True if the code and meaning buffers
+     *                      should be creating a delimited list of values (for
+     *                      multi-select).
      * @return int The position in the source String which has
      * yet to be parsed.
      */
     protected static int parseOneCS(int startIndex,
-                                      StringBuffer code,
-                                      StringBuffer meaning,
-                                      String encodedString,
-                                      boolean addDelimiter) {
+                                    StringBuffer code,
+                                    StringBuffer meaning,
+                                    String encodedString,
+                                    boolean addDelimiter) {
         String lenStr = "";
         int codeLen = 0;
         int meaningLen = 0;
@@ -839,7 +827,7 @@ public class CodeString implements Serializable, Cloneable {
 
         // second integer is the length of meaning
         index = encodedString.indexOf('.', startIndex);
-        if (index < 0 ) {
+        if (index < 0) {
             return -1;
         }
         // second integer is the length of meaning
@@ -849,17 +837,17 @@ public class CodeString implements Serializable, Cloneable {
         startIndex = index + 1;
 
         //If this is another value in a multi-select, add a delimiter
-        if(addDelimiter) {
+        if (addDelimiter) {
             code.append(MultiUtils.DELIMITER);
             meaning.append(MultiUtils.DELIMITER);
         }
 
         // now look for code
-        code.append(encodedString.substring(startIndex, startIndex + codeLen));
+        code.append(encodedString, startIndex, startIndex + codeLen);
         startIndex += codeLen + 1; // skip the next "."
 
         // now look for meaning
-        meaning.append(encodedString.substring(startIndex, startIndex + meaningLen));
+        meaning.append(encodedString, startIndex, startIndex + meaningLen);
         startIndex += meaningLen + 1; //skip the next "."
 
         return startIndex;
@@ -869,7 +857,7 @@ public class CodeString implements Serializable, Cloneable {
     /**
      * this is a utility mehod that tries to set the code type into Integer.
      * it's usefull when the CodeString is created by calling
-     *      CodeString.decode("5.3.30001.abc")
+     * CodeString.decode("5.3.30001.abc")
      * bacause the code of the resulting CodeString will actually be a String,
      * and it should really be Integer.
      *
@@ -891,7 +879,7 @@ public class CodeString implements Serializable, Cloneable {
     /**
      * this is a utility mehod that tries to set the code type into Integer.
      * it's usefull when the CodeString is created by calling
-     *      CodeString.decode("5.3.30001.abc")
+     * CodeString.decode("5.3.30001.abc")
      * bacause the code of the resulting CodeString will actually be a String,
      * and it should really be Integer.
      *
@@ -903,13 +891,14 @@ public class CodeString implements Serializable, Cloneable {
 
     /**
      * This is a utility method that checks if a string is encoded string or not
-     * @param  encodedCodeString
+     *
+     * @param encodedCodeString
      * @return true - If the string is encoded or false otherwise
      */
     public static boolean isValidEncodedString(String encodedCodeString) {
         String[] values = MultiUtils.parse(encodedCodeString);
         for (int i = 0; i < values.length; i++) {
-        	if (! isValidEncodedString(values[i], '.')) {
+            if (!isValidEncodedString(values[i], '.')) {
                 return false;
             }
         }
@@ -921,23 +910,23 @@ public class CodeString implements Serializable, Cloneable {
      * This is a utility method that checks if a string is encoded string or not
      * TODO: We should probably refactor the decode method above to use this method instead.
      * Not doing it now to avoid regression testing that might be needed.
+     *
      * @param encodedCodeString
      * @param delimiter
      * @return true - If the string is encoded or false otherwise
-     *
      * @see #decode
      */
     public static boolean isValidEncodedString(String encodedCodeString, char delimiter) {
-    	boolean valid = isValidEncodedStringNoDeEscape(encodedCodeString, delimiter);
+        boolean valid = isValidEncodedStringNoDeEscape(encodedCodeString, delimiter);
 
-    	if(!valid) {
-    		//This is possible by the value are enscaped.
-    		//We escape after encoding so we need to deEscape before
+        if (!valid) {
+            //This is possible by the value are enscaped.
+            //We escape after encoding so we need to deEscape before
             // decoding to ensure the CodeString string lengths are correct
-    		String decoded = StringUtils.deEscapeFromHTML(encodedCodeString);
-    		valid = isValidEncodedStringNoDeEscape(decoded, delimiter);
-    	}
-    	return valid;
+            String decoded = StringUtils.deEscapeFromHTML(encodedCodeString);
+            valid = isValidEncodedStringNoDeEscape(decoded, delimiter);
+        }
+        return valid;
     }
 
 
@@ -945,20 +934,20 @@ public class CodeString implements Serializable, Cloneable {
      * This is a utility method that checks if a string is encoded string or not
      * TODO: We should probably refactor the decode method above to use this method instead.
      * Not doing it now to avoid regression testing that might be needed.
+     *
      * @param encodedCodeString
      * @param delimiter
      * @return true - If the string is encoded or false otherwise
-     *
      * @see #decode
      */
     public static boolean isValidEncodedStringNoDeEscape(String encodedCodeString, char delimiter) {
-    	int codeLen = -1;
+        int codeLen = -1;
         int meaningLen = -1;
-    	String codeLenLit = "";
+        String codeLenLit = "";
         String meaningLenLit = "";
         int totalLength = 0;
 
-        try{
+        try {
             StringTokenizer st = new StringTokenizer(encodedCodeString, String.valueOf(delimiter));
             if (st.countTokens() > 1) {
                 codeLenLit = st.nextToken();
@@ -969,30 +958,30 @@ public class CodeString implements Serializable, Cloneable {
             codeLen = Integer.parseInt(codeLenLit);
             meaningLen = Integer.parseInt(meaningLenLit);
             totalLength = codeLenLit.length() +
-                          meaningLenLit.length() +
-                          codeLen +
-                          meaningLen +
-                          3;
+                    meaningLenLit.length() +
+                    codeLen +
+                    meaningLen +
+                    3;
 
             // parity check - if length is correct
             // parity check - if location of the third delimiter is correct
 
-    	    // Request #149221 -- Added check: 0 < thirdDelimiter < encodedCodeString.length()
-    	    // Before was crashing on numbers like -10.8 and -31.29
-    	    int thirdDelimiter = codeLenLit.length()+meaningLenLit.length()+2+codeLen;
+            // Request #149221 -- Added check: 0 < thirdDelimiter < encodedCodeString.length()
+            // Before was crashing on numbers like -10.8 and -31.29
+            int thirdDelimiter = codeLenLit.length() + meaningLenLit.length() + 2 + codeLen;
 
             if (totalLength != encodedCodeString.length() ||
-            		thirdDelimiter < 0 || thirdDelimiter >= encodedCodeString.length() ||
-            		encodedCodeString.charAt(thirdDelimiter) != delimiter) {
-        		if(encodedCodeString.indexOf("\r\n")==-1){
-        		    return false;
-        		} else {
-        		    return CodeString.isValidEncodedString(StringUtils.replaceString(encodedCodeString, "\r\n", "\n"),'.');
-        		}
-    	    }
+                    thirdDelimiter < 0 || thirdDelimiter >= encodedCodeString.length() ||
+                    encodedCodeString.charAt(thirdDelimiter) != delimiter) {
+                if (encodedCodeString.indexOf("\r\n") == -1) {
+                    return false;
+                } else {
+                    return CodeString.isValidEncodedString(StringUtils.replaceString(encodedCodeString, "\r\n", "\n"), '.');
+                }
+            }
         } catch (NumberFormatException ne) {
-        	// Not a valid encoded code string.
-        	return false;
+            // Not a valid encoded code string.
+            return false;
         }
         return true;
     }
@@ -1015,15 +1004,13 @@ public class CodeString implements Serializable, Cloneable {
         return codeStrings;
     }
 
-	/**
-	 * Return true if the code string holds empty string or null for code
-	 * @return
-	 */
-	public boolean isEmpty() {
-		if (code == null ||(code.toString()).equals("")){
-			return true;
-		}
-		return false;
-	}
+    /**
+     * Return true if the code string holds empty string or null for code
+     *
+     * @return
+     */
+    public boolean isEmpty() {
+        return code == null || (code.toString()).equals("");
+    }
 }
 

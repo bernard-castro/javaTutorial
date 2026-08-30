@@ -1,139 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
     http://maven.apache.org/xsd/settings-1.0.0.xsd">
 
-	<profiles>
-		<profile>
-			<id>NewDev</id>
-			<activation>
-				<activeByDefault>true</activeByDefault>
-			</activation>
-			<properties>
-				<repository-id>central</repository-id>
-				<repository-release-url>https://artifacts.blackhawknetwork.com/artifactory/libs-release-local</repository-release-url>
-				<repository-snapshot-url>https://artifacts.blackhawknetwork.com/artifactory/libs-snapshot-local</repository-snapshot-url>
-				<distMgmtReleasesUniqueVer>false</distMgmtReleasesUniqueVer>
-				<distMgmtReleasesName>Blackhawk Central Releases Repo</distMgmtReleasesName>
-				<distMgmtReleasesUrl>https://artifacts.blackhawknetwork.com/artifactory/libs-release-local</distMgmtReleasesUrl>
-				<distMgmtSnapshotsUniqueVer>true</distMgmtSnapshotsUniqueVer>
-				<distMgmtSnapshotsName>Blackhawk Central Snapshots Repo</distMgmtSnapshotsName>
-				<distMgmtSnapshotsUrl>https://artifacts.blackhawknetwork.com/artifactory/libs-snapshot-local</distMgmtSnapshotsUrl>
-			</properties>
-			<repositories>
-				<repository>
-					<id>blackhawk.release.deps</id>
-					<name>Blackhawk Release Dependencies Repo</name>
-					<releases>
-						<enabled>true</enabled>
-						<updatePolicy>never</updatePolicy>
-						<checksumPolicy>fail</checksumPolicy>
-					</releases>
-					<snapshots>
-						<enabled>false</enabled>
-					</snapshots>
-					<url>https://artifacts.blackhawknetwork.com/artifactory/libs-release</url>
-					<layout>default</layout>
-				</repository>
-				<repository>
-					<id>blackhawk.snapshot.deps</id>
-					<name>Blackhawk Snapshot Dependencies Repo</name>
-					<releases>
-						<enabled>false</enabled>
-					</releases>
-					<snapshots>
-						<enabled>true</enabled>
-						<updatePolicy>never</updatePolicy>
-						<checksumPolicy>fail</checksumPolicy>
-					</snapshots>
-					<url>https://artifacts.blackhawknetwork.com/artifactory/libs-snapshot</url>
-					<layout>default</layout>
-				</repository>
-			</repositories>
-			<pluginRepositories>
-				<pluginRepository>
-					<id>blackhawk.release.deps</id>
-					<name>Blackhawk Release Dependencies Repo</name>
-					<releases>
-						<enabled>true</enabled>
-						<updatePolicy>daily</updatePolicy>
-						<checksumPolicy>fail</checksumPolicy>
-					</releases>
-					<snapshots>
-						<enabled>false</enabled>
-					</snapshots>
-					<url>https://artifacts.blackhawknetwork.com/artifactory/libs-release</url>
-					<layout>default</layout>
-				</pluginRepository>
-				<pluginRepository>
-					<id>blackhawk.snapshot.deps</id>
-					<name>Blackhawk Snapshot Dependencies Repo</name>
-					<releases>
-						<enabled>false</enabled>
-					</releases>
-					<snapshots>
-						<enabled>true</enabled>
-						<updatePolicy>always</updatePolicy>
-						<checksumPolicy>fail</checksumPolicy>
-					</snapshots>
-					<url>https://artifacts.blackhawknetwork.com/artifactory/libs-snapshot</url>
-					<layout>default</layout>
-				</pluginRepository>
-			</pluginRepositories>
-		</profile>
-	</profiles>
+    <profiles>
+        <profile>
+            <id>NewDev</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <repository-id>central</repository-id>
+                <repository-release-url>https://artifacts.blackhawknetwork.com/artifactory/libs-release-local
+                </repository-release-url>
+                <repository-snapshot-url>https://artifacts.blackhawknetwork.com/artifactory/libs-snapshot-local
+                </repository-snapshot-url>
+                <distMgmtReleasesUniqueVer>false</distMgmtReleasesUniqueVer>
+                <distMgmtReleasesName>Blackhawk Central Releases Repo</distMgmtReleasesName>
+                <distMgmtReleasesUrl>https://artifacts.blackhawknetwork.com/artifactory/libs-release-local
+                </distMgmtReleasesUrl>
+                <distMgmtSnapshotsUniqueVer>true</distMgmtSnapshotsUniqueVer>
+                <distMgmtSnapshotsName>Blackhawk Central Snapshots Repo</distMgmtSnapshotsName>
+                <distMgmtSnapshotsUrl>https://artifacts.blackhawknetwork.com/artifactory/libs-snapshot-local
+                </distMgmtSnapshotsUrl>
+            </properties>
+            <repositories>
+                <repository>
+                    <id>blackhawk.release.deps</id>
+                    <name>Blackhawk Release Dependencies Repo</name>
+                    <releases>
+                        <enabled>true</enabled>
+                        <updatePolicy>never</updatePolicy>
+                        <checksumPolicy>fail</checksumPolicy>
+                    </releases>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <url>https://artifacts.blackhawknetwork.com/artifactory/libs-release</url>
+                    <layout>default</layout>
+                </repository>
+                <repository>
+                    <id>blackhawk.snapshot.deps</id>
+                    <name>Blackhawk Snapshot Dependencies Repo</name>
+                    <releases>
+                        <enabled>false</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                        <updatePolicy>never</updatePolicy>
+                        <checksumPolicy>fail</checksumPolicy>
+                    </snapshots>
+                    <url>https://artifacts.blackhawknetwork.com/artifactory/libs-snapshot</url>
+                    <layout>default</layout>
+                </repository>
+            </repositories>
+            <pluginRepositories>
+                <pluginRepository>
+                    <id>blackhawk.release.deps</id>
+                    <name>Blackhawk Release Dependencies Repo</name>
+                    <releases>
+                        <enabled>true</enabled>
+                        <updatePolicy>daily</updatePolicy>
+                        <checksumPolicy>fail</checksumPolicy>
+                    </releases>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <url>https://artifacts.blackhawknetwork.com/artifactory/libs-release</url>
+                    <layout>default</layout>
+                </pluginRepository>
+                <pluginRepository>
+                    <id>blackhawk.snapshot.deps</id>
+                    <name>Blackhawk Snapshot Dependencies Repo</name>
+                    <releases>
+                        <enabled>false</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                        <updatePolicy>always</updatePolicy>
+                        <checksumPolicy>fail</checksumPolicy>
+                    </snapshots>
+                    <url>https://artifacts.blackhawknetwork.com/artifactory/libs-snapshot</url>
+                    <layout>default</layout>
+                </pluginRepository>
+            </pluginRepositories>
+        </profile>
+    </profiles>
 
-	<!-- Make sure Maven components come through the Blackhawk caches as well -->
-	<mirrors>
-		<mirror>
-			<mirrorOf>central</mirrorOf>
-			<id>blackhawk.mirror.central</id>
-			<name>Blackhawk Mirror of Central</name>
-			<url>https://artifacts.blackhawknetwork.com/artifactory/libs-release</url>
-		</mirror>
-	</mirrors>
+    <!-- Make sure Maven components come through the Blackhawk caches as well -->
+    <mirrors>
+        <mirror>
+            <mirrorOf>central</mirrorOf>
+            <id>blackhawk.mirror.central</id>
+            <name>Blackhawk Mirror of Central</name>
+            <url>https://artifacts.blackhawknetwork.com/artifactory/libs-release</url>
+        </mirror>
+    </mirrors>
 
-	<servers>
-		<!-- Servers for dependency retrieval -->
-		<server>
-			<id>blackhawk.mirror.central</id>
-			<username>bcast24</username>
-			<password>Sep272010Mon09</password>
-		</server>
-		<server>
-			<id>blackhawk.release.deps</id>
-			<username>bcast24</username>
-			<password>Sep272010Mon09</password>
-		</server>
-		<server>
-			<id>blackhawk.snapshot.deps</id>
-			<username>bcast24</username>
-			<password>Sep272010Mon09</password>
-		</server>
+    <servers>
+        <!-- Servers for dependency retrieval -->
+        <server>
+            <id>blackhawk.mirror.central</id>
+            <username>bcast24</username>
+            <password>Sep272010Mon09</password>
+        </server>
+        <server>
+            <id>blackhawk.release.deps</id>
+            <username>bcast24</username>
+            <password>Sep272010Mon09</password>
+        </server>
+        <server>
+            <id>blackhawk.snapshot.deps</id>
+            <username>bcast24</username>
+            <password>Sep272010Mon09</password>
+        </server>
 
-		<!-- Servers for deployment, configured in <distribution management> -->
-		<server>
-			<id>blackhawk.central.releases</id>
-			<username>bcast24</username>
-			<password>Sep272010Mon09</password>
-		</server>
-		<server>
-			<id>blackhawk.central.snapshots</id>
-			<username>bcast24</username>
-			<password>Sep272010Mon09</password>
-		</server>
-		<!-- Some server IDs already in use by very old project POMs in <distributionManagement> -->
-		<server>
-			<id>snapshots</id>
-			<username>bcast24</username>
-			<password>Sep272010Mon09</password>
-		</server>
-		<server>
-			<id>central</id>
-			<username>bcast24</username>
-			<password>Sep272010Mon09</password>
-		</server>
-	</servers>
+        <!-- Servers for deployment, configured in <distribution management> -->
+        <server>
+            <id>blackhawk.central.releases</id>
+            <username>bcast24</username>
+            <password>Sep272010Mon09</password>
+        </server>
+        <server>
+            <id>blackhawk.central.snapshots</id>
+            <username>bcast24</username>
+            <password>Sep272010Mon09</password>
+        </server>
+        <!-- Some server IDs already in use by very old project POMs in <distributionManagement> -->
+        <server>
+            <id>snapshots</id>
+            <username>bcast24</username>
+            <password>Sep272010Mon09</password>
+        </server>
+        <server>
+            <id>central</id>
+            <username>bcast24</username>
+            <password>Sep272010Mon09</password>
+        </server>
+    </servers>
 
 </settings>

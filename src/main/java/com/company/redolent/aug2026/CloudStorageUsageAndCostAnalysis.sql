@@ -67,17 +67,32 @@ values (1, 3112),
 
 --PostgreSQL
 
+--1 month = 30 days
+--1 day = 24 hours
+--1 hour = 60 minutes
+--1 sec
+--Example of fractional scaling:sql
+SELECT INTERVAL '1 month' * 1.5;
+-- Result: 1 mon 15 days
+
+
+SELECT INTERVAL '1 day' * 0.25;
+-- Result: 06:00:00 (a quarter of a day)
+
 SELECT u.service_type,
        u.service_name,
        --CONCAT('$', CAST(ROUND(u.price_per_second, 2) AS NUMERIC(10, 2))) AS price_per_second,
        --CONCAT('$', ROUND(u.price_per_second, 2)) AS price_per_second,
        --CONCAT('$', u.price_per_second::numeric(10, 2)) AS price_per_second,
-       CONCAT('$', u.price_per_second)               AS price_per_second,
+       --CONCAT('$', u.price_per_second) AS price_per_second,
+       '$' || u.price_per_second          as price_per_second,
        --(u.total_seconds || ' seconds')::INTERVAL AS total_usage,
-       (u.total_seconds * INTERVAL '1 sec')::time(0) AS total_usage,
+       --(u.total_seconds * INTERVAL '1 sec')::time(0) AS total_usage,
+       INTERVAL '1 sec' * u.total_seconds AS total_usage,
        --CONCAT('$', CAST(ROUND(u.raw_total_cost, 2) AS NUMERIC(10, 2))) AS total_cost,
        --CONCAT('$', ROUND(u.raw_total_cost, 2)) AS total_cost,
-       CONCAT('$', u.raw_total_cost)                 AS total_cost
+       --CONCAT('$', u.raw_total_cost)                 AS total_cost
+       '$' || u.raw_total_cost            AS total_cost
 FROM (SELECT 'PaaS'                                     AS service_type,
              p.name                                     AS service_name,
              p.price_per_second,

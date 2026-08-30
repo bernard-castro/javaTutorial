@@ -1,11 +1,6 @@
 package codeString;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.StringTokenizer;
+import java.util.*;
 
 public class MultiUtils {
     public final static String DELIMITER = "#@#";
@@ -18,16 +13,16 @@ public class MultiUtils {
     public final static String SEMICOLON = ";";
     public final static String SEMICOLON_SPACE = "; ";
 
-    public static String createDelimitedString(Collection data ) {
+    public static String createDelimitedString(Collection data) {
         StringBuffer sb = new StringBuffer();
         int dataLength = data.size();
         Iterator iterator = data.iterator();
-        if( dataLength > 0 ) {
-            sb.append( iterator.next().toString() );
+        if (dataLength > 0) {
+            sb.append(iterator.next().toString());
         }
         while (iterator.hasNext()) {
-            sb.append( DELIMITER );
-            sb.append( iterator.next().toString() );
+            sb.append(DELIMITER);
+            sb.append(iterator.next().toString());
         }
 
         return sb.toString();
@@ -36,84 +31,85 @@ public class MultiUtils {
     public static String createEncodedMultiString(CodeString[] data) {
         StringBuffer sb = new StringBuffer();
         int dataLength = data.length;
-        if( dataLength > 0 ) {
-            sb.append( data[0].encode() );
+        if (dataLength > 0) {
+            sb.append(data[0].encode());
         }
-        for( int i = 1; i < dataLength; i++ ) {
-            sb.append( DELIMITER );
-            sb.append( data[i].encode() );
+        for (int i = 1; i < dataLength; i++) {
+            sb.append(DELIMITER);
+            sb.append(data[i].encode());
         }
 
         return sb.toString();
     }
-    
-    public static String createCodeDelimitedString( CodeString[] data ) {
+
+    public static String createCodeDelimitedString(CodeString[] data) {
         StringBuffer sb = new StringBuffer();
         int dataLength = data.length;
-        if( dataLength > 0 ) {
-            sb.append( data[0].getCodeAsString() );
+        if (dataLength > 0) {
+            sb.append(data[0].getCodeAsString());
         }
-        for( int i = 1; i < dataLength; i++ ) {
-            sb.append( DELIMITER );
-            sb.append( data[i].getCodeAsString() );
+        for (int i = 1; i < dataLength; i++) {
+            sb.append(DELIMITER);
+            sb.append(data[i].getCodeAsString());
         }
 
         return sb.toString();
     }
 
-    public static String createDelimitedString( String[] data ) {
+    public static String createDelimitedString(String[] data) {
         StringBuffer sb = new StringBuffer();
         int dataLength = data.length;
-        if( dataLength > 0 ) {
-            sb.append( data[0].toString() );
+        if (dataLength > 0) {
+            sb.append(data[0]);
         }
-        for( int i = 1; i < dataLength; i++ ) {
-            sb.append( DELIMITER );
-            sb.append( data[i].toString() );
+        for (int i = 1; i < dataLength; i++) {
+            sb.append(DELIMITER);
+            sb.append(data[i]);
         }
 
         return sb.toString();
     }
 
-    public static String createCommaDelimitedString( List data ) {
+    public static String createCommaDelimitedString(List data) {
         StringBuffer sb = new StringBuffer();
         int dataLength = data.size();
-        if( dataLength > 0 ) {
-            sb.append( data.get(0).toString() );
+        if (dataLength > 0) {
+            sb.append(data.get(0).toString());
         }
-        for( int i = 1; i < dataLength; i++ ) {
-            sb.append( COMMA );
-            sb.append( data.get(i).toString() );
+        for (int i = 1; i < dataLength; i++) {
+            sb.append(COMMA);
+            sb.append(data.get(i).toString());
         }
 
         return sb.toString();
     }
 
-    public static String createCommaDelimitedString( String[] data ) {
+    public static String createCommaDelimitedString(String[] data) {
         return createCommaDelimitedString(Arrays.asList(data));
     }
 
-    public static String createCommaSpaceDelimitedString( String[] data ) {
+    public static String createCommaSpaceDelimitedString(String[] data) {
         StringBuffer sb = new StringBuffer();
         int dataLength = data.length;
-        if( dataLength > 0 ) {
-            sb.append( data[0]);
+        if (dataLength > 0) {
+            sb.append(data[0]);
         }
-        for( int i = 1; i < dataLength; i++ ) {
-            sb.append( COMMA + " ");
-            sb.append( data[i]);
+        for (int i = 1; i < dataLength; i++) {
+            sb.append(COMMA + " ");
+            sb.append(data[i]);
         }
 
         return sb.toString();
     }
-    
+
     /**
      * This function takes an array of String, and generate a comma delimited
      * string and each substring is single-quoted. Example: '1','2','3'
+     *
      * @param data array of string
      * @return comma delimited string
      */
-    public static String createCommaDelimitedSingleQuotedString(String [] data) {
+    public static String createCommaDelimitedSingleQuotedString(String[] data) {
         if (data == null || data.length == 0) {
             return "";
         }
@@ -132,10 +128,11 @@ public class MultiUtils {
     /**
      * This function takes an array of String, and generate a comma delimited
      * string and each substring is double-quoted. Example: "1","2","3"
+     *
      * @param data array of string
      * @return comma delimited string
      */
-    public static String createCommaDelimitedQuotedString(String [] data) {
+    public static String createCommaDelimitedQuotedString(String[] data) {
         if (data == null || data.length == 0) {
             return "";
         }
@@ -168,7 +165,7 @@ public class MultiUtils {
     public static String[] parse(String data, String delimiter) {
         // We check the delimiter first so we can early out if
         // it's not truly a multiple-value string.
-        int j = data.indexOf(delimiter, 0);
+        int j = data.indexOf(delimiter);
         if (j < 0) {
             return new String[]{data};
         }
@@ -184,8 +181,7 @@ public class MultiUtils {
                 }
                 i = j + delimiter.length();
                 j = data.indexOf(delimiter, i);
-            }
-            else {
+            } else {
                 // didn't find it
                 v.add(data.substring(i));
                 break;
@@ -193,15 +189,16 @@ public class MultiUtils {
         }
 
         String[] a = new String[v.size()];
-        return (String[])v.toArray(a);
+        return (String[]) v.toArray(a);
     }
 
     /**
-     * 
+     *
      */
-    public static String[] parseWithNull(String data){
-    	return parseWithNull(data, DELIMITER);
+    public static String[] parseWithNull(String data) {
+        return parseWithNull(data, DELIMITER);
     }
+
     /**
      * parseWithNull works the same as parse(), which takes in a string and
      * returns a String array of the elements stored in the data string.  The
@@ -225,8 +222,7 @@ public class MultiUtils {
                 // found it
                 v.add(data.substring(i, j));
                 i = j + delimiter.length();
-            }
-            else {
+            } else {
                 // didn't find it
                 v.add(data.substring(i));
                 break;
@@ -240,9 +236,8 @@ public class MultiUtils {
         }
 
         String[] a = new String[v.size()];
-        return (String[])v.toArray(a);
+        return (String[]) v.toArray(a);
     }
-
 
 
     /**
@@ -257,17 +252,18 @@ public class MultiUtils {
         StringBuffer sb = new StringBuffer();
         int total = st.countTokens();
         String next;
-        for(int i=0;i<total;i++) {
-            next=st.nextToken();
-            if(!next.equals(COMMA)) {
+        for (int i = 0; i < total; i++) {
+            next = st.nextToken();
+            if (!next.equals(COMMA)) {
                 sb.append(next);
-                if(i!=total-1) {
+                if (i != total - 1) {
                     sb.append(DELIMITER);
                 }
             }
         }
         return sb.toString();
     }
+
     public static String parseToCommaSepQuotes(String data) {
         /**
          * We do not want to use the standard tokenizer if the delimiter
@@ -286,9 +282,9 @@ public class MultiUtils {
         StringBuffer sb = new StringBuffer();
         int total = st.countTokens();
         sb.append(QUOTE);
-        for(int i=0;i<total;i++) {
+        for (int i = 0; i < total; i++) {
             sb.append(st.nextToken());
-            if(i!=total-1) {
+            if (i != total - 1) {
                 sb.append(COMMA_QUOTES);
             }
         }
@@ -315,9 +311,9 @@ public class MultiUtils {
         StringBuffer sb = new StringBuffer();
         int total = st.countTokens();
         sb.append(SINGLEQUOTE);
-        for(int i=0;i<total;i++) {
+        for (int i = 0; i < total; i++) {
             sb.append(st.nextToken());
-            if(i!=total-1) {
+            if (i != total - 1) {
                 sb.append(COMMA_SINGLEQUOTES);
             }
         }
@@ -327,22 +323,27 @@ public class MultiUtils {
 
 
     public static String parseToCommaSpaceSep(String data) {
-        return swapTokens(data, DELIMITER, COMMA+" ");
+        return swapTokens(data, DELIMITER, COMMA + " ");
     }
+
     public static String parseToCommaSep(String data) {
         return swapTokens(data, DELIMITER, COMMA);
     }
+
     public static String parseFromCommaSep(String data) {
         return swapTokens(data, COMMA, DELIMITER);
     }
+
     public static String parseFromSemiColonSep(String data) {
         return swapTokens(data, SEMICOLON, DELIMITER);
     }
+
     public static String parseToSemiColonSep(String data) {
         return swapTokens(data, DELIMITER, SEMICOLON);
     }
+
     public static String parseToSemiColonSpaceSep(String data) {
-    	return swapTokens(data, DELIMITER, SEMICOLON_SPACE);
+        return swapTokens(data, DELIMITER, SEMICOLON_SPACE);
     }
 
     /**
@@ -365,7 +366,7 @@ public class MultiUtils {
         String[] codes = new String[multiValues.length];
         CodeString cs = null;
 
-        for (int i=0; i<multiValues.length; i++) {
+        for (int i = 0; i < multiValues.length; i++) {
             cs = CodeString.decode(multiValues[i]);
             codes[i] = cs.getCodeAsString();
         }
@@ -392,7 +393,7 @@ public class MultiUtils {
         String[] codes = new String[multiValues.length];
         CodeString cs = null;
 
-        for (int i=0; i<multiValues.length; i++) {
+        for (int i = 0; i < multiValues.length; i++) {
             cs = CodeString.decode(multiValues[i]);
             codes[i] = cs.getMeaning();
         }
@@ -404,14 +405,14 @@ public class MultiUtils {
      * case for multi-select delimiter where the symbol contains "#@#", the tokenizer
      * replaces any string which contains a "@" or "#" with a ";" even if the string
      * is not a multi-value. Request# 71139
-     *
+     * <p>
      * Now use a substring function instead to do the trick. The functionality should
      * stay the same. 09/08/01 Ernest Yip
      */
     public static String swapTokens(String data, String fromToken, String toToken) {
         int len = fromToken.length();
         if (data.endsWith(fromToken)) {
-            data = data.substring(0, data.length()-len);
+            data = data.substring(0, data.length() - len);
         }
 
         int startIndex = 0;
@@ -422,20 +423,20 @@ public class MultiUtils {
             String temp = data.substring(startIndex, endIndex);
             sb.append(temp);
             sb.append(toToken);
-            startIndex = endIndex+len;
+            startIndex = endIndex + len;
             endIndex = data.indexOf(fromToken, startIndex);
         }
-        sb.append(data.substring(startIndex, data.length()));
+        sb.append(data, startIndex, data.length());
         return sb.toString();
     }
 
     // this is a staic main method simply for testing this utility
     // it can be removed if it offends anyone... -jr
-    public static void main(String argv[]) {
-        String values[]=null;
+    static void main(String[] argv) {
+        String[] values = null;
         String test;
         String output;
-        if(argv.length>0) {
+        if (argv.length > 0) {
             test = argv[0];
         } else {
             System.out.println("No args given, using test string: a#@#b#@#c");
@@ -443,8 +444,8 @@ public class MultiUtils {
         }
         System.out.println("Test 1: parse");
         values = MultiUtils.parse(test);
-        for(int i=0;i<values.length;i++) {
-            System.out.println("Got Value "+i+": "+values[i]);
+        for (int i = 0; i < values.length; i++) {
+            System.out.println("Got Value " + i + ": " + values[i]);
         }
         System.out.println("Test 2: parseToCommaSepQuotes");
         output = MultiUtils.parseToCommaSepQuotes(test);
@@ -461,90 +462,91 @@ public class MultiUtils {
 
         System.out.println("Test 6: parse");
         values = MultiUtils.parse("a#@##@#b#@#c");
-        for(int i=0;i<values.length;i++) {
-            System.out.println("Got Value "+i+": "+values[i]);
+        for (int i = 0; i < values.length; i++) {
+            System.out.println("Got Value " + i + ": " + values[i]);
         }
 
         System.out.println("Test 7: parseWithNull, str = a#@##@#b#@#c");
         values = MultiUtils.parseWithNull("a#@##@#b#@#c");
-        for(int i=0;i<values.length;i++) {
-            System.out.println("Got Value "+i+": "+values[i]);
+        for (int i = 0; i < values.length; i++) {
+            System.out.println("Got Value " + i + ": " + values[i]);
         }
 
         System.out.println("Test 8: parseWithNull, str = #@##@#");
         values = MultiUtils.parseWithNull("#@##@#");
-        for(int i=0;i<values.length;i++) {
-            System.out.println("Got Value "+i+": "+values[i]);
+        for (int i = 0; i < values.length; i++) {
+            System.out.println("Got Value " + i + ": " + values[i]);
         }
 
         System.out.println("Test 9: parseWithNull, str = null");
         String str = null;
         values = MultiUtils.parseWithNull(str);
-        for(int i=0;i<values.length;i++) {
-            System.out.println("Got Value "+i+": "+values[i]);
+        for (int i = 0; i < values.length; i++) {
+            System.out.println("Got Value " + i + ": " + values[i]);
         }
 
         System.out.println("Test 10: parseWithNull, str = \"\"");
         values = MultiUtils.parseWithNull("");
-        for(int i=0;i<values.length;i++) {
-            System.out.println("Got Value "+i+": "+values[i]);
+        for (int i = 0; i < values.length; i++) {
+            System.out.println("Got Value " + i + ": " + values[i]);
         }
     }
 
-	/**
-	 * Gets source string "data" splits it using DELIMITER into List of strings of maxLength size 
-	 * @param data - String that you want to split 
-	 * @param maxLength - max size of the string in list
-	 * @return List of strings with max length of maxLength
-	 */ 
-	public static List parseToCommaSpaceSepLimitedBySize(String data, int maxLength) {
-		return parseToStringsLimitedBySize(data, maxLength, DELIMITER, COMMA+" ");
-	}
-	
-	/**
-	 * Gets source string "data" splits it using delimiter into List of strings of maxLength size
-	 * @param data - String that you want to split
-	 * @param maxLength - max size of the string in list
-	 * @param delimiter - delimiter by which data string is separated
-	 * @param separator - separator will be added between 2 strings
-	 * @return List of strings with max length of maxLength
-	 */ 
-	public static List parseToStringsLimitedBySize(String data, int maxLength, String delimiter, String separator) {		
-		String[] arrStr = parse(data, delimiter);		
-		return createDelimitedStringLimitedBySize(arrStr, maxLength, separator);
-	}
+    /**
+     * Gets source string "data" splits it using DELIMITER into List of strings of maxLength size
+     *
+     * @param data      - String that you want to split
+     * @param maxLength - max size of the string in list
+     * @return List of strings with max length of maxLength
+     */
+    public static List parseToCommaSpaceSepLimitedBySize(String data, int maxLength) {
+        return parseToStringsLimitedBySize(data, maxLength, DELIMITER, COMMA + " ");
+    }
 
-	public static List createCommaSpaceDelimitedStringLimitedBySize( String[] data, int maxLength) {
-		return createDelimitedStringLimitedBySize(data, maxLength, COMMA+" ");
-	}
-	
-	/**
-	 * Gets string array. Builds List of the strings from this array with maximum length of maxLength 
-	 * @param data - Array of strings
-	 * @param maxLength - Max size of the string in the List element 
-	 * @return
-	 */ 
-	public static List createDelimitedStringLimitedBySize(String[] data, int maxLength, String separator) {
-		List stringList = new ArrayList();
+    /**
+     * Gets source string "data" splits it using delimiter into List of strings of maxLength size
+     *
+     * @param data      - String that you want to split
+     * @param maxLength - max size of the string in list
+     * @param delimiter - delimiter by which data string is separated
+     * @param separator - separator will be added between 2 strings
+     * @return List of strings with max length of maxLength
+     */
+    public static List parseToStringsLimitedBySize(String data, int maxLength, String delimiter, String separator) {
+        String[] arrStr = parse(data, delimiter);
+        return createDelimitedStringLimitedBySize(arrStr, maxLength, separator);
+    }
+
+    public static List createCommaSpaceDelimitedStringLimitedBySize(String[] data, int maxLength) {
+        return createDelimitedStringLimitedBySize(data, maxLength, COMMA + " ");
+    }
+
+    /**
+     * Gets string array. Builds List of the strings from this array with maximum length of maxLength
+     *
+     * @param data      - Array of strings
+     * @param maxLength - Max size of the string in the List element
+     * @return
+     */
+    public static List createDelimitedStringLimitedBySize(String[] data, int maxLength, String separator) {
+        List stringList = new ArrayList();
         StringBuffer sb = new StringBuffer();
-		if(data == null)
-		{
-			return stringList;
-		}
-        int dataLength = data.length;
-        for( int i = 0; i < dataLength - 1; i++ ) {
-			if(sb.length() + separator.length() + data[i].length() > maxLength )
-			{
-				stringList.add(sb.toString());
-				sb = new StringBuffer();
-			}
-			sb.append( data[i]);
-            sb.append( separator);            
+        if (data == null) {
+            return stringList;
         }
-		if( dataLength > 0 ) {
-			sb.append( data[dataLength - 1]);
-		}				
-		stringList.add(sb.toString());
+        int dataLength = data.length;
+        for (int i = 0; i < dataLength - 1; i++) {
+            if (sb.length() + separator.length() + data[i].length() > maxLength) {
+                stringList.add(sb.toString());
+                sb = new StringBuffer();
+            }
+            sb.append(data[i]);
+            sb.append(separator);
+        }
+        if (dataLength > 0) {
+            sb.append(data[dataLength - 1]);
+        }
+        stringList.add(sb.toString());
         return stringList;
     }
 }

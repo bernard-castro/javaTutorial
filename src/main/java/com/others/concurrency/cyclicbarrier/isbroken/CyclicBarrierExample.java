@@ -1,4 +1,4 @@
-package com.others.concurrency.cyclicbarrier;
+package com.others.concurrency.cyclicbarrier.isbroken;
 
 import java.util.concurrent.CyclicBarrier;
 
