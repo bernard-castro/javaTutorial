@@ -5,6 +5,20 @@ import java.util.UUID;
 import com.fasterxml.uuid.Generators;
 import com.github.f4b6a3.uuid.UuidCreator;
 
+/*
+Summary Comparison
+
+Approach        Best Used For           Pro                 Con
+Native Java     Future-proofed modern   No external         Requires Java 26+; you must
+26+             environments            dependencies        handle your own clock
+                                                            monotonicity if needed
+uuid-creator    Production apps on      Extremely fast,     Requires an external
+                Java 8–21               great monotonicity  dependency
+                                        protection
+JUG             Teams already using     Trusted, well-      Requires an external
+                Jackson/FasterXML       maintained          dependency
+                                        ecosystem
+ */
 public class UUIDV7 {
     static void main() {
         // Option 1: Native Java 26+ (No Dependencies)
